@@ -9,11 +9,11 @@ import type { PhishingMetricsResponse, PhishingPredictResponse } from "../types/
 const SAMPLE_URLS = [
   {
     label: "Suspicious KYC Spoof",
-    url: "http://sbi-kyc-verify-88.xyz/login?session=9214&verify=1",
+    url: "https://www.sbi-kyc-verify.com.cn/online/portal/auth/login/index?verify=1",
   },
   {
     label: "Suspicious IP Phish",
-    url: "http://198.51.100.42/hdfc/account/verify/otp.php?token=4412",
+    url: "http://198.51.100.42/sbi/kyc/verify/login/index.html?otp=1",
   },
   {
     label: "Legitimate Bank Portal",

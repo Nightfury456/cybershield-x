@@ -141,6 +141,12 @@ export const eventsApi = {
     const { data } = await apiClient.post<SecurityEventDetail>("/api/events/simulate", payload);
     return data;
   },
+  streamTick: async (bank_id?: string) => {
+    const { data } = await apiClient.post<SecurityEventDetail>("/api/events/stream-tick", null, {
+      params: bank_id ? { bank_id } : undefined,
+    });
+    return data;
+  },
 };
 
 export const transactionsApi = {

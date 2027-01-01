@@ -103,6 +103,12 @@ def train_and_evaluate_transaction(
             df["tx_type"] = df["type"]
         if "isFraud" in df.columns and "label" not in df.columns:
             df["label"] = df["isFraud"]
+        if "step" in df.columns and "hour_of_day" not in df.columns:
+            df["hour_of_day"] = df["step"].astype(int) % 24
+        if "oldbalanceDest" in df.columns and "beneficiary_is_new" not in df.columns:
+            df["beneficiary_is_new"] = (df["oldbalanceDest"].astype(float) == 0.0).astype(int)
+        if "account_avg_amount" not in df.columns:
+            df["account_avg_amount"] = float(df["amount"].median()) if len(df) else 25000.0
         df = df.dropna(subset=["amount", "label"])
         dataset_source = csv_path.name
         is_synthetic = False

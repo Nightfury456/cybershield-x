@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Activity, AlertTriangle, Building2, GlobeLock, Play, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Activity, AlertTriangle, Building2, GlobeLock, Pause, Play, Radio, ShieldAlert, ShieldCheck } from "lucide-react";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAuth } from "../context/AuthContext";
 import { banksApi, eventsApi } from "../services/api";
@@ -26,6 +26,8 @@ export const OverviewDashboard: React.FC = () => {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<SecurityEventDetail | null>(null);
   const [simulating, setSimulating] = useState(false);
+  const [liveStreaming, setLiveStreaming] = useState(false);
+  const [lastStreamed, setLastStreamed] = useState<SecurityEventDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,6 +56,20 @@ export const OverviewDashboard: React.FC = () => {
   useEffect(() => {
     loadDashboard();
   }, [loadDashboard]);
+
+  useEffect(() => {
+    if (!liveStreaming || !selectedBankId) return;
+    const timer = window.setInterval(() => {
+      eventsApi
+        .streamTick(selectedBankId)
+        .then((ev) => {
+          setLastStreamed(ev);
+          loadDashboard();
+        })
+        .catch(() => setLiveStreaming(false));
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [liveStreaming, selectedBankId, loadDashboard]);
 
   const handleSimulateEvent = async () => {
     if (!selectedBankId) return;
@@ -158,18 +174,49 @@ export const OverviewDashboard: React.FC = () => {
           </select>
 
           {canSimulate && (
-            <button
-              type="button"
-              onClick={handleSimulateEvent}
-              disabled={simulating}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-semibold text-xs transition-colors"
-            >
-              <Play className="w-3.5 h-3.5" />
-              {simulating ? "Simulating..." : "Simulate Live Event"}
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => setLiveStreaming((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-semibold text-xs transition-colors border ${
+                  liveStreaming
+                    ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300"
+                    : "bg-[#111827] hover:bg-slate-800 border-slate-700 text-slate-200"
+                }`}
+              >
+                {liveStreaming ? <Pause className="w-3.5 h-3.5" /> : <Radio className="w-3.5 h-3.5 text-emerald-400" />}
+                {liveStreaming ? "Stop Live Stream" : "Start Live Dataset Stream"}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSimulateEvent}
+                disabled={simulating}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-semibold text-xs transition-colors"
+              >
+                <Play className="w-3.5 h-3.5" />
+                {simulating ? "Simulating..." : "Simulate Single Event"}
+              </button>
+            </>
           )}
         </div>
       </div>
+
+      {(liveStreaming || lastStreamed) && (
+        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 text-emerald-300 font-medium">
+            <Radio className="w-4 h-4" />
+            <span>
+              {liveStreaming ? "LIVE DATASET STREAM ACTIVE (scoring real dataset samples every 3.5s)" : "Last Live Streamed Sample"}
+            </span>
+          </div>
+          {lastStreamed && (
+            <div className="mono text-slate-200">
+              [{lastStreamed.event_type.toUpperCase()}] {lastStreamed.model_name} → {lastStreamed.prediction?.toUpperCase()} (Risk {lastStreamed.risk_score}/100)
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {kpis.map((kpi) => {

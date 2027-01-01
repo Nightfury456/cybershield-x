@@ -36,7 +36,7 @@ def run_all_experiments(db: Session) -> dict[str, Any]:
     net_m = get_network_metrics()
 
     t0 = time.perf_counter()
-    p_pred = predict_phishing_url("http://sbi-kyc-verify-91.xyz/login?verify=1")
+    p_pred = predict_phishing_url("https://www.sbi-kyc-verify.com.cn/online/portal/auth/login/index?verify=1")
     t_pred = predict_transaction_anomaly({
         "tx_type": "RTGS",
         "amount": 510000.0,
@@ -58,7 +58,11 @@ def run_all_experiments(db: Session) -> dict[str, Any]:
 
     exp1 = {
         "name": "Experiment 1: Individual Models vs. Multi-Layer Detection",
-        "is_synthetic_benchmark": bool(phish_m["is_synthetic_dataset"]),
+        "datasets": {
+            "phishing": {"source": phish_m["dataset_source"], "is_synthetic": phish_m["is_synthetic_dataset"]},
+            "transaction": {"source": tx_m["dataset_source"], "is_synthetic": tx_m["is_synthetic_dataset"]},
+            "network": {"source": net_m["dataset_source"], "is_synthetic": net_m["is_synthetic_dataset"]},
+        },
         "individual_models": {
             "phishing": {
                 "selected": phish_m["selected_model"],

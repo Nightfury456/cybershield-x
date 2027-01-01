@@ -278,7 +278,7 @@ def simulate_coordinated_attack_chain(
     assert_bank_access(current_user, target_bank_id)
 
     now = datetime.now(timezone.utc)
-    phish_url = "http://sbi-kyc-verify-alert.xyz/login?verify=1"
+    phish_url = "https://www.sbi-kyc-verify.com.cn/online/portal/auth/login/index?verify=1"
     phish_res = predict_phishing_url(phish_url)
     net_res = predict_network_anomaly({
         "endpoint": "/api/v1/beneficiary/add",

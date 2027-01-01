@@ -110,3 +110,8 @@ def test_full_end_to_end_3_bank_demonstration_and_evaluation(client: TestClient)
     eval_resp = client.post("/api/system/evaluation/run", headers=hdr_a)
     assert eval_resp.status_code == 200
     assert len(eval_resp.json()["experiments"]) == 5
+
+    # 7. Verify Live Dataset Stream Tick endpoint
+    tick = client.post("/api/events/stream-tick", headers=hdr_a)
+    assert tick.status_code == 201
+    assert tick.json()["model_name"] is not None

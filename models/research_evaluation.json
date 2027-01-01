@@ -1,25 +1,38 @@
 {
-  "generated_at": "2027-01-01T14:30:44.771629+00:00",
+  "generated_at": "2027-01-01T15:17:32.066131+00:00",
   "environment_note": "Benchmarks combine trained synthetic ML splits with live backend correlation, FAISS, STIX, and EVM execution timings.",
   "experiments": [
     {
       "name": "Experiment 1: Individual Models vs. Multi-Layer Detection",
-      "is_synthetic_benchmark": true,
+      "datasets": {
+        "phishing": {
+          "source": "real_phishing_urls.csv",
+          "is_synthetic": false
+        },
+        "transaction": {
+          "source": "synthetic_paysim_demo_corpus",
+          "is_synthetic": true
+        },
+        "network": {
+          "source": "real_network_nslkdd.csv",
+          "is_synthetic": false
+        }
+      },
       "individual_models": {
         "phishing": {
-          "selected": "logistic_regression",
+          "selected": "xgboost",
           "accuracy": 1.0,
           "precision": 1.0,
           "recall": 1.0,
           "f1_score": 1.0,
           "confusion_matrix": [
             [
-              120,
+              60,
               0
             ],
             [
               0,
-              120
+              60
             ]
           ]
         },
@@ -41,29 +54,29 @@
           ]
         },
         "network": {
-          "selected": "random_forest",
-          "accuracy": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "selected": "xgboost",
+          "accuracy": 0.994,
+          "precision": 0.995,
+          "recall": 0.99,
+          "f1_score": 0.9925,
           "confusion_matrix": [
             [
-              204,
-              0
+              299,
+              1
             ],
             [
-              0,
-              96
+              2,
+              198
             ]
           ]
         }
       },
       "multi_layer_stage_scores": {
-        "phishing_risk": 98.57,
+        "phishing_risk": 97.27,
         "transaction_risk": 88.3,
-        "network_risk": 89.91
+        "network_risk": 93.68
       },
-      "multi_layer_inference_latency_ms": 258.14,
+      "multi_layer_inference_latency_ms": 254.34,
       "finding": "Single-layer detectors only flag 1 of 3 attack stages; multi-layer scoring captures phishing, API abuse, and transaction anomalies together."
     },
     {
@@ -71,7 +84,7 @@
       "isolated_suspicious_alerts_bank_a": 16,
       "correlated_incidents_bank_a": 4,
       "alert_consolidation_reduction_pct": 75.0,
-      "correlation_latency_ms": 8.88,
+      "correlation_latency_ms": 10.03,
       "finding": "Cross-layer correlation consolidates fragmented alerts sharing account/IP/time-window into structured multi-stage incident timelines."
     },
     {
@@ -85,23 +98,23 @@
         "nist_incident_response.md",
         "owasp_api_security.md"
       ],
-      "rag_retrieval_latency_ms": 1.41,
+      "rag_retrieval_latency_ms": 1.6,
       "finding": "FAISS retrieval grounds investigation summaries with verifiable MITRE ATT&CK, OWASP, NIST, and CERT-In sections."
     },
     {
       "name": "Experiment 4: Isolated Banks vs. Collaborative STIX 2.1 Intelligence Sharing",
       "shared_indicator_sample": "203.0.113.45",
-      "canonical_stix_sha256": "c101b6f4eb7408281c630ea667eadf65eef3d62f0ee849f4abe5c3b4105b0608",
+      "canonical_stix_sha256": "de4cf085d5a21862c541c937d8cd21671334e4b0cbc0db951df41203b3ecebb9",
       "without_sharing_cross_bank_visibility": 0,
       "bank_b_local_matches_after_sharing": 9,
       "bank_c_local_matches_after_sharing": 0,
-      "stix_build_and_match_latency_ms": 5.2,
+      "stix_build_and_match_latency_ms": 5.92,
       "finding": "Sharing sanitized STIX 2.1 indicators allows Bank B to detect previously observed attacker infrastructure locally while keeping Bank A customer data isolated."
     },
     {
       "name": "Experiment 5: Database-Only vs. Blockchain-Anchored Evidence Integrity",
       "evm_mode": "local_evm_fallback (Anvil/Sepolia ready via BLOCKCHAIN_RPC_URL)",
-      "anchor_latency_ms": 0.11,
+      "anchor_latency_ms": 0.12,
       "verify_latency_ms": 0.01,
       "intact_verification_passed": true,
       "tamper_detected_on_1_edit": true,
