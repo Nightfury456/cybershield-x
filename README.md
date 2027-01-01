@@ -12,6 +12,7 @@
 - **Milestone 5 (Complete):** Configurable weighted Cross-Layer Threat Correlation Engine, 4-stage attack-chain simulator, visible rule-weight breakdown, and chronological Incident Investigation Timeline UI.
 - **Milestone 6 (Complete):** Real SHAP feature attributions (`TreeExplainer`/`LinearExplainer`), FAISS vector index over `knowledge_base/`, evidence-grounded RAG Investigation Assistant & Report Generator (with offline mode), and visual RAG Assistant UI.
 - **Milestone 7 (Complete):** `CyberShieldRegistry.sol` smart contract + Foundry tests, compiled ABI/bytecode, `Web3.py` integration (Anvil/Sepolia RPC + embedded `py-evm` fallback), SHA-256 anchoring, and interactive Tamper Detection UI.
+- **Milestone 8 (Complete):** STIX 2.1 collaborative intelligence workflow (`Propose` -> `Approve` -> `Anchor & Share` -> `Verify & Local Match`) across Bank A, Bank B, and Bank C.
 
 ## Architecture Overview
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS + Recharts + Lucide Icons (`frontend/`)

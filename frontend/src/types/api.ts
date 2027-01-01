@@ -360,6 +360,62 @@ export interface BlockchainVerificationResult {
   epistemic_note: string;
 }
 
+export interface ThreatIndicatorItem {
+  id: string;
+  bank_id: string;
+  incident_id: string | null;
+  indicator_type: string;
+  value: string;
+  threat_category: string;
+  confidence: number;
+  stix_payload: Record<string, unknown>;
+  status: string;
+  expires_at: string | null;
+  created_at: string;
+}
+
+export interface ReceivedIntelligenceItem {
+  shared_id: string;
+  indicator_id: string;
+  source_bank_code: string;
+  source_bank_name: string;
+  target_bank_id: string | null;
+  indicator_type: string;
+  value: string;
+  threat_category: string;
+  confidence: number;
+  stix_payload: Record<string, unknown>;
+  canonical_hash: string;
+  blockchain_tx: string | null;
+  integrity_verified: boolean;
+  verification_label: string;
+  is_expired: boolean;
+  local_match_count: number;
+  intelligence_state: string;
+  shared_at: string;
+}
+
+export interface MatchResultItem {
+  shared_id: string;
+  source_bank_code: string;
+  indicator_type: string;
+  value: string;
+  integrity_verified: boolean;
+  is_expired: boolean;
+  local_match_count: number;
+  matched_events: {
+    event_id: string;
+    event_type: string;
+    source: string;
+    ip_address: string | null;
+    domain_or_url: string | null;
+    occurred_at: string;
+  }[];
+  status: string;
+  epistemic_note: string;
+}
+
+
 
 
 

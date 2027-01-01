@@ -48,5 +48,12 @@ Interactive OpenAPI/Swagger docs are served at `/docs` when running the FastAPI 
 - `POST /api/blockchain/verify` & `POST /api/blockchain/verify-file` — Verify stored content, edited text, or uploaded files (`VERIFIED` vs `INTEGRITY MISMATCH`).
 - `GET /api/blockchain/records` & `GET /api/blockchain/records/{record_id}` — List and inspect bank-scoped blockchain anchor records.
 
+## Collaborative Threat Intelligence (Milestone 8)
+- `POST /api/intelligence/propose` & `POST /api/intelligence/extract-from-incident` — Propose sanitized STIX 2.1 indicators.
+- `POST /api/intelligence/{indicator_id}/approve` — Bank Administrator approval gate.
+- `POST /api/intelligence/share` — Anchor canonical STIX 2.1 SHA-256 on blockchain and distribute to peer banks.
+- `GET /api/intelligence` & `GET /api/intelligence/received` — View local outbound indicators and verified incoming peer intelligence.
+- `POST /api/intelligence/match` — Match verified, non-expired shared indicators against the caller bank's isolated telemetry.
+
 ## Audit Trail
 - `GET /api/audit` — Retrieve bank-scoped audit logs (`bank_admin`, `auditor`, `platform_admin`).

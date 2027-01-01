@@ -15,6 +15,7 @@ import { PlaceholderModulePage } from "./pages/PlaceholderModulePage";
 import { SecurityEventsPage } from "./pages/SecurityEventsPage";
 import { SecurityIncidentsPage } from "./pages/SecurityIncidentsPage";
 import { ThreatDetectionPage } from "./pages/ThreatDetectionPage";
+import { ThreatIntelligencePage } from "./pages/ThreatIntelligencePage";
 import { TransactionsPage } from "./pages/TransactionsPage";
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -56,16 +57,7 @@ export const App: React.FC = () => {
             <Route path="incidents" element={<SecurityIncidentsPage />} />
             <Route path="incidents/:incidentId" element={<IncidentInvestigationPage />} />
             <Route path="assistant" element={<AiAssistantPage />} />
-            <Route
-              path="intelligence"
-              element={
-                <PlaceholderModulePage
-                  title="Collaborative Threat Intelligence"
-                  milestone="Milestone 8"
-                  description="STIX 2.1 indicator proposal, Bank Admin approval, cross-bank distribution, and local matching."
-                />
-              }
-            />
+            <Route path="intelligence" element={<ThreatIntelligencePage />} />
             <Route path="blockchain" element={<BlockchainVerificationPage />} />
             <Route path="audit" element={<AuditTrailPage />} />
             <Route

@@ -15,12 +15,15 @@ import type {
   InvestigationReportDetail,
   InvestigationReportSummary,
   KnowledgeBaseSummary,
+  MatchResultItem,
   ModelMetricsResponse,
   NetworkPredictResponse,
   PhishingMetricsResponse,
   PhishingPredictResponse,
+  ReceivedIntelligenceItem,
   SecurityEventDetail,
   SecurityEventSummary,
+  ThreatIndicatorItem,
   TokenResponse,
   TransactionItem,
   TransactionPredictResponse,
@@ -289,6 +292,55 @@ export const blockchainApi = {
     const { data } = await apiClient.post<BlockchainVerificationResult>("/api/blockchain/verify-file", formData, {
       headers: { "Content-Type": "multipart/form-data" },
     });
+    return data;
+  },
+};
+
+export const intelligenceApi = {
+  listLocal: async () => {
+    const { data } = await apiClient.get<ThreatIndicatorItem[]>("/api/intelligence");
+    return data;
+  },
+  propose: async (payload: {
+    indicator_type: string;
+    value: string;
+    threat_category: string;
+    confidence: number;
+    incident_id?: string;
+  }) => {
+    const { data } = await apiClient.post<ThreatIndicatorItem>("/api/intelligence/propose", payload);
+    return data;
+  },
+  extractFromIncident: async (incident_id: string) => {
+    const { data } = await apiClient.post<ThreatIndicatorItem[]>("/api/intelligence/extract-from-incident", {
+      incident_id,
+    });
+    return data;
+  },
+  approve: async (indicator_id: string) => {
+    const { data } = await apiClient.post<ThreatIndicatorItem>(`/api/intelligence/${indicator_id}/approve`);
+    return data;
+  },
+  share: async (indicator_id: string) => {
+    const { data } = await apiClient.post<{
+      indicator_id: string;
+      canonical_hash: string;
+      blockchain_tx: string;
+      block_number: number;
+      shared_with_count: number;
+    }>("/api/intelligence/share", { indicator_id });
+    return data;
+  },
+  listReceived: async () => {
+    const { data } = await apiClient.get<ReceivedIntelligenceItem[]>("/api/intelligence/received");
+    return data;
+  },
+  matchLocal: async (shared_id?: string) => {
+    const { data } = await apiClient.post<{
+      bank_id: string;
+      checked_count: number;
+      results: MatchResultItem[];
+    }>("/api/intelligence/match", { shared_id });
     return data;
   },
 };
