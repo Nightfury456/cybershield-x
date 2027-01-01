@@ -1,5 +1,6 @@
 import axios from "axios";
 import type {
+  AiChatResponse,
   AuditLogItem,
   BankSummary,
   CorrelationRulesResponse,
@@ -8,6 +9,9 @@ import type {
   DetectionResultItem,
   IncidentDetail,
   IncidentSummary,
+  InvestigationReportDetail,
+  InvestigationReportSummary,
+  KnowledgeBaseSummary,
   ModelMetricsResponse,
   NetworkPredictResponse,
   PhishingMetricsResponse,
@@ -218,6 +222,36 @@ export const incidentsApi = {
       incidents_created: number;
       incidents: string[];
     }>("/api/correlation/simulate-chain", payload);
+    return data;
+  },
+};
+
+export const aiApi = {
+  knowledgeBase: async () => {
+    const { data } = await apiClient.get<KnowledgeBaseSummary>("/api/ai/knowledge-base");
+    return data;
+  },
+  investigate: async (incidentId: string) => {
+    const { data } = await apiClient.post<InvestigationReportDetail>("/api/ai/investigate", {
+      incident_id: incidentId,
+    });
+    return data;
+  },
+  chat: async (incidentId: string, question: string) => {
+    const { data } = await apiClient.post<AiChatResponse>("/api/ai/chat", {
+      incident_id: incidentId,
+      question,
+    });
+    return data;
+  },
+  listReports: async (incidentId?: string) => {
+    const { data } = await apiClient.get<InvestigationReportSummary[]>("/api/ai/reports", {
+      params: incidentId ? { incident_id: incidentId } : undefined,
+    });
+    return data;
+  },
+  getReport: async (reportId: string) => {
+    const { data } = await apiClient.get<InvestigationReportDetail>(`/api/ai/reports/${reportId}`);
     return data;
   },
 };

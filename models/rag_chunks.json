@@ -1,0 +1,156 @@
+[
+  {
+    "chunk_id": "cert_in_banking_advisories#0",
+    "source_file": "cert_in_banking_advisories.md",
+    "doc_title": "Cert In Banking Advisories",
+    "section_title": "CERT-In & Financial-Sector Cyber Preparedness Guidelines",
+    "content": "CERT-In & Financial-Sector Cyber Preparedness Guidelines\n# CERT-In & Financial-Sector Cyber Preparedness Guidelines"
+  },
+  {
+    "chunk_id": "cert_in_banking_advisories#1",
+    "source_file": "cert_in_banking_advisories.md",
+    "doc_title": "Cert In Banking Advisories",
+    "section_title": "Phishing & Credential Compromise Advisories",
+    "content": "Phishing & Credential Compromise Advisories\nIndian financial institutions face targeted credential harvesting, fake KYC/OTP portals, and brand impersonation campaigns. Organizations should monitor lookalike URLs, anomalous login origins, and sudden beneficiary changes as linked risk signals."
+  },
+  {
+    "chunk_id": "cert_in_banking_advisories#2",
+    "source_file": "cert_in_banking_advisories.md",
+    "doc_title": "Cert In Banking Advisories",
+    "section_title": "API & Digital Channel Monitoring (IMPS / RTGS / UPI)",
+    "content": "API & Digital Channel Monitoring (IMPS / RTGS / UPI)\nUnexpected API request spikes, repeated authentication failures, and rapid high-value transfers to newly added beneficiaries require rapid SOC triage and human-in-the-loop verification before classifying activity as confirmed fraud."
+  },
+  {
+    "chunk_id": "cert_in_banking_advisories#3",
+    "source_file": "cert_in_banking_advisories.md",
+    "doc_title": "Cert In Banking Advisories",
+    "section_title": "Evidence Integrity & Collaborative Threat Intelligence",
+    "content": "Evidence Integrity & Collaborative Threat Intelligence\n- Preserve forensic logs and investigation reports with verifiable cryptographic hashes to prevent post-hoc tampering.\n- Share sanitized threat indicators (malicious URLs, attacker IPs, file hashes) in standardized formats (STIX 2.1) across trusted banking peers without exposing customer PII or raw transaction logs."
+  },
+  {
+    "chunk_id": "cybershield_investigation_playbook#0",
+    "source_file": "cybershield_investigation_playbook.md",
+    "doc_title": "Cybershield Investigation Playbook",
+    "section_title": "CyberShield X SOC Investigation Playbook",
+    "content": "CyberShield X SOC Investigation Playbook\n# CyberShield X SOC Investigation Playbook"
+  },
+  {
+    "chunk_id": "cybershield_investigation_playbook#1",
+    "source_file": "cybershield_investigation_playbook.md",
+    "doc_title": "Cybershield Investigation Playbook",
+    "section_title": "Grounding & Verification Rules",
+    "content": "Grounding & Verification Rules\n1. Every claim in an investigation report must reference observed event IDs, timestamps, accounts, IPs, or ML/SHAP outputs recorded in the bank's database.\n2. Correlation scores indicate statistical and temporal linkage across layers; they represent suspected attack chains requiring analyst verification rather than final attribution.\n3. Anomaly detection models highlight unusual behavioural deviations; never equate an unverified anomaly score with confirmed fraud.\n4. When a bank confirms a malicious indicator (domain, URL, IP), propose it as a sanitized STIX 2.1 indicator for Bank Administrator approval before cross-bank distribution."
+  },
+  {
+    "chunk_id": "mitre_attack_banking#0",
+    "source_file": "mitre_attack_banking.md",
+    "doc_title": "Mitre Attack Banking",
+    "section_title": "MITRE ATT&CK Techniques for Digital Banking Environments",
+    "content": "MITRE ATT&CK Techniques for Digital Banking Environments\n# MITRE ATT&CK Techniques for Digital Banking Environments"
+  },
+  {
+    "chunk_id": "mitre_attack_banking#1",
+    "source_file": "mitre_attack_banking.md",
+    "doc_title": "Mitre Attack Banking",
+    "section_title": "T1566 - Phishing (Initial Access)",
+    "content": "T1566 - Phishing (Initial Access)\nAdversaries send deceptive emails or SMS messages containing lookalike banking domains (e.g., KYC verification, OTP unlock, or urgent account suspension lures) to harvest employee or customer credentials.\n- Indicators: Unencrypted HTTP or newly registered lookalike domains, urgency language, IP-literal links, suspicious URL query tokens (`verify`, `session`, `otp`).\n- Investigation focus: Inspect email gateway headers, sender SPF/DKIM alignment, URL lexical features, and check whether any internal account authenticated shortly after URL click."
+  },
+  {
+    "chunk_id": "mitre_attack_banking#2",
+    "source_file": "mitre_attack_banking.md",
+    "doc_title": "Mitre Attack Banking",
+    "section_title": "T1078 - Valid Accounts (Initial Access / Persistence / Privilege Escalation)",
+    "content": "T1078 - Valid Accounts (Initial Access / Persistence / Privilege Escalation)\nAdversaries use stolen or compromised credentials to log into banking portals or internal APIs as legitimate users, often bypassing perimeter signature rules.\n- Indicators: Logins from unfamiliar geolocation or ASN, new device fingerprints, off-hours access, or login immediately following a phishing event.\n- Investigation focus: Correlate IAM authentication logs with prior phishing alerts, invalidate active refresh tokens, and verify MFA challenge telemetry."
+  },
+  {
+    "chunk_id": "mitre_attack_banking#3",
+    "source_file": "mitre_attack_banking.md",
+    "doc_title": "Mitre Attack Banking",
+    "section_title": "T1110 - Brute Force & Credential Stuffing (Credential Access)",
+    "content": "T1110 - Brute Force & Credential Stuffing (Credential Access)\nAutomated high-frequency authentication attempts against login or OTP verification endpoints to guess credentials or replay leaked passwords.\n- Indicators: High `requests_per_min`, elevated `failed_auth_count`, high HTTP `4xx` error ratios on `/auth/login` or `/otp/verify`.\n- Investigation focus: Rate-limit offending source IPs, inspect account lockout logs, and check whether a successful login followed repeated failures."
+  },
+  {
+    "chunk_id": "mitre_attack_banking#4",
+    "source_file": "mitre_attack_banking.md",
+    "doc_title": "Mitre Attack Banking",
+    "section_title": "T1098 - Account Manipulation (Persistence)",
+    "content": "T1098 - Account Manipulation (Persistence)\nAfter gaining access, attackers add unauthorized beneficiaries, modify notification preferences, or register new API keys/devices to enable fund extraction.\n- Indicators: Unusual requests to `/beneficiary/add` from unfamiliar IP/device shortly after anomalous authentication.\n- Investigation focus: Audit newly added beneficiaries, freeze pending outbound payee activations, and verify out-of-band customer/employee confirmation."
+  },
+  {
+    "chunk_id": "mitre_attack_banking#5",
+    "source_file": "mitre_attack_banking.md",
+    "doc_title": "Mitre Attack Banking",
+    "section_title": "T1657 - Financial Theft (Impact)",
+    "content": "T1657 - Financial Theft (Impact)\nAdversaries initiate high-value RTGS, IMPS, NEFT, or wallet transfers to unfamiliar or mule accounts to monetize compromised access.\n- Indicators: Transaction amount significantly above account historical baseline, high 1-hour transfer velocity, rapid sender balance drain, and off-hours execution.\n- Investigation focus: Place temporary hold on high-risk settlements, correlate with upstream auth/API events, and verify beneficiary history."
+  },
+  {
+    "chunk_id": "nist_incident_response#0",
+    "source_file": "nist_incident_response.md",
+    "doc_title": "Nist Incident Response",
+    "section_title": "NIST SP 800-61 Incident Handling Framework (Banking SOC)",
+    "content": "NIST SP 800-61 Incident Handling Framework (Banking SOC)\n# NIST SP 800-61 Incident Handling Framework (Banking SOC)"
+  },
+  {
+    "chunk_id": "nist_incident_response#1",
+    "source_file": "nist_incident_response.md",
+    "doc_title": "Nist Incident Response",
+    "section_title": "Phase 1: Preparation & Telemetry Readiness",
+    "content": "Phase 1: Preparation & Telemetry Readiness\nMaintain centralized logging across email gateways, IAM authentication, API gateways, and core transaction engines with synchronized UTC timestamps and immutable audit trails."
+  },
+  {
+    "chunk_id": "nist_incident_response#2",
+    "source_file": "nist_incident_response.md",
+    "doc_title": "Nist Incident Response",
+    "section_title": "Phase 2: Detection & Cross-Layer Analysis",
+    "content": "Phase 2: Detection & Cross-Layer Analysis\nCorrelate alerts across security layers using common identifiers (`account_id`, `ip_address`, `device_id`, `domain_or_url`) within a defined time window. Distinguish raw ML anomaly alerts from confirmed security incidents until analyst verification is complete."
+  },
+  {
+    "chunk_id": "nist_incident_response#3",
+    "source_file": "nist_incident_response.md",
+    "doc_title": "Nist Incident Response",
+    "section_title": "Phase 3: Containment, Eradication & Recovery",
+    "content": "Phase 3: Containment, Eradication & Recovery\n- Short-term containment: Revoke active user sessions/tokens, temporarily block suspicious source IPs, and place manual review holds on flagged beneficiary additions or high-value transfers.\n- Eradication: Reset compromised credentials, remove unauthorized beneficiaries, and block confirmed phishing domains across mail gateways.\n- Recovery: Restore normal account access only after out-of-band identity verification and continuous post-recovery monitoring."
+  },
+  {
+    "chunk_id": "nist_incident_response#4",
+    "source_file": "nist_incident_response.md",
+    "doc_title": "Nist Incident Response",
+    "section_title": "Phase 4: Post-Incident Evidence Preservation",
+    "content": "Phase 4: Post-Incident Evidence Preservation\nPreserve incident timelines, feature attributions, and structured investigation reports with cryptographic integrity hashes (SHA-256) so post-incident audits can verify that records have not been altered."
+  },
+  {
+    "chunk_id": "owasp_api_security#0",
+    "source_file": "owasp_api_security.md",
+    "doc_title": "Owasp Api Security",
+    "section_title": "OWASP API Security Top 10 (Banking API Context)",
+    "content": "OWASP API Security Top 10 (Banking API Context)\n# OWASP API Security Top 10 (Banking API Context)"
+  },
+  {
+    "chunk_id": "owasp_api_security#1",
+    "source_file": "owasp_api_security.md",
+    "doc_title": "Owasp Api Security",
+    "section_title": "API1:2023 - Broken Object Level Authorization (BOLA)",
+    "content": "API1:2023 - Broken Object Level Authorization (BOLA)\nAPIs that fail to validate object ownership allow attackers to access or manipulate accounts, beneficiaries, or transaction records belonging to other users or tenants.\n- Mitigation: Enforce strict server-side tenant (`bank_id`) and user ownership checks on every object lookup and mutation endpoint."
+  },
+  {
+    "chunk_id": "owasp_api_security#2",
+    "source_file": "owasp_api_security.md",
+    "doc_title": "Owasp Api Security",
+    "section_title": "API2:2023 - Broken Authentication",
+    "content": "API2:2023 - Broken Authentication\nWeaknesses in login, OTP validation, or JWT token handling allow attackers to compromise accounts via credential stuffing, token replay, or missing rate limits.\n- Mitigation: Enforce MFA, strict brute-force rate limiting, short-lived JWT access tokens, and IP/device anomaly monitoring on `/auth/login` and `/otp/verify`."
+  },
+  {
+    "chunk_id": "owasp_api_security#3",
+    "source_file": "owasp_api_security.md",
+    "doc_title": "Owasp Api Security",
+    "section_title": "API4:2023 - Unrestricted Resource Consumption",
+    "content": "API4:2023 - Unrestricted Resource Consumption\nHigh-rate API bursts and automated scraping degrade banking API availability or mask credential abuse.\n- Mitigation: Apply per-IP and per-account rate limiting, anomaly detection on `requests_per_min`, and automated WAF throttling."
+  },
+  {
+    "chunk_id": "owasp_api_security#4",
+    "source_file": "owasp_api_security.md",
+    "doc_title": "Owasp Api Security",
+    "section_title": "API6:2023 - Unrestricted Access to Sensitive Business Flows",
+    "content": "API6:2023 - Unrestricted Access to Sensitive Business Flows\nAutomated abuse of high-impact business endpoints such as `/beneficiary/add`, `/transfer/rtgs`, or `/kyc/update` causes direct financial fraud even when syntax is valid.\n- Mitigation: Require step-up verification, velocity limits, and behavioural anomaly scoring on sensitive financial endpoints."
+  }
+]

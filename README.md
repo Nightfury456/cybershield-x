@@ -10,6 +10,7 @@
 - **Milestone 3 (Complete):** Phishing URL feature extractor, Logistic Regression / Random Forest / XGBoost training & evaluation pipeline (`models/phishing_metrics.json`), `POST /api/detection/phishing`, `GET /api/detection/results`, and interactive Phishing Analysis & Threat Detection UI.
 - **Milestone 4 (Complete):** Transaction & Network/API anomaly detection (`IsolationForest`, `RandomForest`, `XGBoost`), `/api/detection/transaction` & `/api/detection/network` APIs, unified event/detection storage, and Transaction & Network Monitoring UI.
 - **Milestone 5 (Complete):** Configurable weighted Cross-Layer Threat Correlation Engine, 4-stage attack-chain simulator, visible rule-weight breakdown, and chronological Incident Investigation Timeline UI.
+- **Milestone 6 (Complete):** Real SHAP feature attributions (`TreeExplainer`/`LinearExplainer`), FAISS vector index over `knowledge_base/`, evidence-grounded RAG Investigation Assistant & Report Generator (with offline mode), and visual RAG Assistant UI.
 
 ## Architecture Overview
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS + Recharts + Lucide Icons (`frontend/`)

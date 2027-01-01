@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { SocLayout } from "./layouts/SocLayout";
+import { AiAssistantPage } from "./pages/AiAssistantPage";
 import { AuditTrailPage } from "./pages/AuditTrailPage";
 import { BankManagementPage } from "./pages/BankManagementPage";
 import { IncidentInvestigationPage } from "./pages/IncidentInvestigationPage";
@@ -53,16 +54,7 @@ export const App: React.FC = () => {
             <Route path="network" element={<NetworkMonitoringPage />} />
             <Route path="incidents" element={<SecurityIncidentsPage />} />
             <Route path="incidents/:incidentId" element={<IncidentInvestigationPage />} />
-            <Route
-              path="assistant"
-              element={
-                <PlaceholderModulePage
-                  title="AI Investigation Assistant (RAG)"
-                  milestone="Milestone 6"
-                  description="FAISS RAG assistant grounded in MITRE ATT&CK, OWASP, NIST, and CERT-In documentation."
-                />
-              }
-            />
+            <Route path="assistant" element={<AiAssistantPage />} />
             <Route
               path="intelligence"
               element={

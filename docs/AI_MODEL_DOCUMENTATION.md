@@ -16,3 +16,8 @@
 ## 3. Network & API Anomaly Detection (Milestone 4)
 - **Feature Extractor:** `backend/app/ml/network_features.py` (11 CIC-IDS2017 & banking API features: `requests_per_min`, `failed_auth_count`, `http_4xx_ratio`, `bytes_per_sec`, `avg_packet_size`, `flow_duration_ms`, `syn_flag_count`, `unique_endpoints_accessed`, `sensitive_endpoint_hit`, `unusual_geo`, `off_hours`).
 - **Training Pipeline:** `backend/app/ml/train_network.py` evaluates **Isolation Forest**, **Random Forest**, and **XGBoost**, plus a category classifier (`normal`, `brute_force`, `api_abuse`, `ddos_burst`, `recon_scan`).
+
+## 4. Explainable AI & FAISS RAG Assistant (Milestone 6)
+- **Explainability (SHAP):** `backend/app/ml/common.py` computes real `shap.TreeExplainer` and `shap.LinearExplainer` attributions for phishing, transaction, and network predictions.
+- **RAG Index:** `backend/app/rag/knowledge_index.py` chunks Markdown knowledge sources (`knowledge_base/*.md` covering MITRE ATT&CK, OWASP API Top 10, NIST SP 800-61, CERT-In advisories, and CyberShield Playbook) and indexes L2-normalized vectors in **FAISS** (`IndexFlatIP`).
+- **Evidence-Grounded Assistant:** `backend/app/rag/investigator.py` synthesizes structured 10-section reports (with SHA-256 hash) and analyst Q&A responses using configured LLM APIs or an offline evidence-grounded mode when no API key is present.

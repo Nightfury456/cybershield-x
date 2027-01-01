@@ -36,5 +36,11 @@ Interactive OpenAPI/Swagger docs are served at `/docs` when running the FastAPI 
 - `GET /api/incidents/{incident_id}` — Retrieve full ordered attack-chain timeline with link weights and epistemic notes.
 - `PATCH /api/incidents/{incident_id}/status` — Update incident status (`open`, `investigating`, `resolved`, `false_positive`).
 
+## AI Investigation Assistant (Milestone 6)
+- `GET /api/ai/knowledge-base` — Return indexed FAISS knowledge base documents and chunk counts.
+- `POST /api/ai/investigate` — Generate and persist an evidence-grounded investigation report with SHA-256 hash and retrieved FAISS chunks.
+- `POST /api/ai/chat` — Ask incident-scoped questions grounded in observed database events and FAISS retrieval.
+- `GET /api/ai/reports` & `GET /api/ai/reports/{report_id}` — List and retrieve bank-isolated investigation reports.
+
 ## Audit Trail
 - `GET /api/audit` — Retrieve bank-scoped audit logs (`bank_admin`, `auditor`, `platform_admin`).

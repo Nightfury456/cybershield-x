@@ -78,11 +78,11 @@ export const IncidentInvestigationPage: React.FC = () => {
             </select>
           )}
           <Link
-            to="/assistant"
+            to={`/assistant?incidentId=${incident.id}`}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-medium"
           >
             <Bot className="w-3.5 h-3.5" />
-            AI Investigation (M6)
+            Investigate with AI Assistant
           </Link>
         </div>
       </div>

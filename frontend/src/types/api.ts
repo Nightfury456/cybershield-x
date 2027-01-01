@@ -262,6 +262,66 @@ export interface IncidentDetail extends IncidentSummary {
   timeline: TimelineEventItem[];
 }
 
+export interface RetrievedChunk {
+  chunk_id: string;
+  source_file: string;
+  section_title: string;
+  similarity_score: number;
+  content: string;
+}
+
+export interface KnowledgeBaseSummary {
+  total_documents: number;
+  total_chunks: number;
+  documents: { source_file: string; sections: string[]; chunk_count: number }[];
+}
+
+export interface InvestigationReportDetail {
+  id: string;
+  bank_id: string;
+  incident_id: string;
+  title: string;
+  report_hash: string;
+  generation_mode: string;
+  created_at: string;
+  content: string;
+  structured_sections: {
+    executive_summary: string;
+    incident_information: Record<string, unknown>;
+    observed_evidence: string[];
+    correlated_events: string[];
+    potential_attack_classification: string[];
+    risk_assessment: string;
+    retrieved_knowledge_references: string[];
+    recommended_investigation_actions: string[];
+    suggested_mitigation_measures: string[];
+    limitations_and_uncertainty: string;
+  };
+  storage_path: string | null;
+  retrieved_chunks: RetrievedChunk[];
+}
+
+export interface InvestigationReportSummary {
+  id: string;
+  bank_id: string;
+  incident_id: string;
+  title: string;
+  report_hash: string;
+  generation_mode: string;
+  created_at: string;
+}
+
+export interface AiChatResponse {
+  incident_id: string;
+  question: string;
+  answer: string;
+  mode: string;
+  observed_event_ids: string[];
+  retrieved_chunks: RetrievedChunk[];
+  timestamp: string;
+}
+
+
 
 
 
