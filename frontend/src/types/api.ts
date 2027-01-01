@@ -208,5 +208,60 @@ export interface NetworkPredictResponse {
   top_contributions: Record<string, number>;
 }
 
+export interface CorrelationRuleItem {
+  rule: string;
+  key: string;
+  weight: number;
+  description: string;
+}
+
+export interface CorrelationRulesResponse {
+  defaults: {
+    window_minutes: number;
+    min_score_threshold: number;
+  };
+  rules: CorrelationRuleItem[];
+}
+
+export interface IncidentSummary {
+  id: string;
+  bank_id: string;
+  title: string;
+  description: string;
+  severity: string;
+  status: string;
+  correlation_score: number;
+  correlation_reasons: string[];
+  event_count: number;
+  layers: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TimelineEventItem {
+  sequence_order: number;
+  event_id: string;
+  event_type: string;
+  source: string;
+  account_id: string | null;
+  ip_address: string | null;
+  device_id: string | null;
+  domain_or_url: string | null;
+  occurred_at: string;
+  prediction: string | null;
+  risk_score: number | null;
+  risk_level: string | null;
+  model_name: string | null;
+  top_contributions: Record<string, number>;
+  link_reason: string;
+  link_weight: number;
+}
+
+export interface IncidentDetail extends IncidentSummary {
+  epistemic_note: string;
+  timeline: TimelineEventItem[];
+}
+
+
 
 

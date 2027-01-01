@@ -28,5 +28,13 @@ Interactive OpenAPI/Swagger docs are served at `/docs` when running the FastAPI 
 - `GET /api/detection/models/transaction/metrics` — Transaction anomaly benchmark metrics.
 - `GET /api/detection/models/network/metrics` — Network/API anomaly benchmark metrics.
 
+## Threat Correlation & Incidents (Milestone 5)
+- `GET /api/correlation/rules` — Inspect active correlation rule weights and default thresholds.
+- `POST /api/correlation/run` — Run cross-layer correlation across suspicious bank events (`window_minutes`, `min_score_threshold`).
+- `POST /api/correlation/simulate-chain` — Generate a 4-stage ML-scored attack chain and correlate it into an incident.
+- `GET /api/incidents` — List bank-scoped correlated incidents (`severity`, `status`).
+- `GET /api/incidents/{incident_id}` — Retrieve full ordered attack-chain timeline with link weights and epistemic notes.
+- `PATCH /api/incidents/{incident_id}/status` — Update incident status (`open`, `investigating`, `resolved`, `false_positive`).
+
 ## Audit Trail
 - `GET /api/audit` — Retrieve bank-scoped audit logs (`bank_admin`, `auditor`, `platform_admin`).

@@ -4,12 +4,14 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { SocLayout } from "./layouts/SocLayout";
 import { AuditTrailPage } from "./pages/AuditTrailPage";
 import { BankManagementPage } from "./pages/BankManagementPage";
+import { IncidentInvestigationPage } from "./pages/IncidentInvestigationPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NetworkMonitoringPage } from "./pages/NetworkMonitoringPage";
 import { OverviewDashboard } from "./pages/OverviewDashboard";
 import { PhishingAnalysisPage } from "./pages/PhishingAnalysisPage";
 import { PlaceholderModulePage } from "./pages/PlaceholderModulePage";
 import { SecurityEventsPage } from "./pages/SecurityEventsPage";
+import { SecurityIncidentsPage } from "./pages/SecurityIncidentsPage";
 import { ThreatDetectionPage } from "./pages/ThreatDetectionPage";
 import { TransactionsPage } from "./pages/TransactionsPage";
 
@@ -49,16 +51,8 @@ export const App: React.FC = () => {
             <Route path="phishing" element={<PhishingAnalysisPage />} />
             <Route path="transactions" element={<TransactionsPage />} />
             <Route path="network" element={<NetworkMonitoringPage />} />
-            <Route
-              path="incidents"
-              element={
-                <PlaceholderModulePage
-                  title="Correlated Security Incidents"
-                  milestone="Milestone 5"
-                  description="Cross-layer threat correlation timelines connecting phishing, auth, API, and transaction alerts."
-                />
-              }
-            />
+            <Route path="incidents" element={<SecurityIncidentsPage />} />
+            <Route path="incidents/:incidentId" element={<IncidentInvestigationPage />} />
             <Route
               path="assistant"
               element={

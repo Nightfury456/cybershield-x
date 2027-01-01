@@ -2,9 +2,12 @@ import axios from "axios";
 import type {
   AuditLogItem,
   BankSummary,
+  CorrelationRulesResponse,
   DashboardFilters,
   DashboardMetrics,
   DetectionResultItem,
+  IncidentDetail,
+  IncidentSummary,
   ModelMetricsResponse,
   NetworkPredictResponse,
   PhishingMetricsResponse,
@@ -178,6 +181,43 @@ export const detectionApi = {
   },
   networkMetrics: async () => {
     const { data } = await apiClient.get<ModelMetricsResponse>("/api/detection/models/network/metrics");
+    return data;
+  },
+};
+
+export const incidentsApi = {
+  list: async (params?: { severity?: string; status?: string; limit?: number }) => {
+    const { data } = await apiClient.get<IncidentSummary[]>("/api/incidents", { params });
+    return data;
+  },
+  detail: async (incidentId: string) => {
+    const { data } = await apiClient.get<IncidentDetail>(`/api/incidents/${incidentId}`);
+    return data;
+  },
+  updateStatus: async (incidentId: string, status: string) => {
+    const { data } = await apiClient.patch<IncidentSummary>(`/api/incidents/${incidentId}/status`, { status });
+    return data;
+  },
+  rules: async () => {
+    const { data } = await apiClient.get<CorrelationRulesResponse>("/api/correlation/rules");
+    return data;
+  },
+  runCorrelation: async (payload: { window_minutes: number; min_score_threshold: number }) => {
+    const { data } = await apiClient.post<{
+      suspicious_events_evaluated: number;
+      clusters_found: number;
+      incidents_created: number;
+      incidents: string[];
+    }>("/api/correlation/run", payload);
+    return data;
+  },
+  simulateChain: async (payload: { account_id: string; ip_address: string }) => {
+    const { data } = await apiClient.post<{
+      simulated_events: number;
+      clusters_found: number;
+      incidents_created: number;
+      incidents: string[];
+    }>("/api/correlation/simulate-chain", payload);
     return data;
   },
 };
