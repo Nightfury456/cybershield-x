@@ -28,9 +28,10 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Overview Dashboard", icon: LayoutDashboard },
   { to: "/banks", label: "Bank Management", icon: Building2 },
+  { to: "/events", label: "Security Events", icon: Activity },
   { to: "/detection", label: "Threat Detection", icon: ShieldAlert, milestoneTag: "M3" },
   { to: "/phishing", label: "Phishing Analysis", icon: MailWarning, milestoneTag: "M3" },
-  { to: "/transactions", label: "Transaction Monitoring", icon: WalletCards, milestoneTag: "M4" },
+  { to: "/transactions", label: "Transaction Monitoring", icon: WalletCards },
   { to: "/network", label: "Network Monitoring", icon: Network, milestoneTag: "M4" },
   { to: "/incidents", label: "Security Incidents", icon: Activity, milestoneTag: "M5" },
   { to: "/assistant", label: "AI Assistant (RAG)", icon: Bot, milestoneTag: "M6" },

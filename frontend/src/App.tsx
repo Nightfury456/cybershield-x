@@ -7,6 +7,8 @@ import { BankManagementPage } from "./pages/BankManagementPage";
 import { LoginPage } from "./pages/LoginPage";
 import { OverviewDashboard } from "./pages/OverviewDashboard";
 import { PlaceholderModulePage } from "./pages/PlaceholderModulePage";
+import { SecurityEventsPage } from "./pages/SecurityEventsPage";
+import { TransactionsPage } from "./pages/TransactionsPage";
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
@@ -39,6 +41,7 @@ export const App: React.FC = () => {
           >
             <Route index element={<OverviewDashboard />} />
             <Route path="banks" element={<BankManagementPage />} />
+            <Route path="events" element={<SecurityEventsPage />} />
             <Route
               path="detection"
               element={
@@ -59,16 +62,7 @@ export const App: React.FC = () => {
                 />
               }
             />
-            <Route
-              path="transactions"
-              element={
-                <PlaceholderModulePage
-                  title="Transaction Anomaly Monitoring"
-                  milestone="Milestone 4"
-                  description="PaySim & synthetic banking transaction monitoring with Isolation Forest / XGBoost anomaly scoring."
-                />
-              }
-            />
+            <Route path="transactions" element={<TransactionsPage />} />
             <Route
               path="network"
               element={

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -10,11 +10,11 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Activity, AlertTriangle, Building2, GlobeLock, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Activity, AlertTriangle, Building2, GlobeLock, Play, ShieldAlert, ShieldCheck } from "lucide-react";
 import { StatusBadge } from "../components/StatusBadge";
 import { useAuth } from "../context/AuthContext";
-import { banksApi } from "../services/api";
-import type { BankSummary, DashboardMetrics } from "../types/api";
+import { banksApi, eventsApi } from "../services/api";
+import type { BankSummary, DashboardFilters, DashboardMetrics, SecurityEventDetail } from "../types/api";
 
 const PIE_COLORS = ["#38bdf8", "#f59e0b", "#ef4444", "#10b981"];
 
@@ -22,7 +22,10 @@ export const OverviewDashboard: React.FC = () => {
   const { user } = useAuth();
   const [banks, setBanks] = useState<BankSummary[]>([]);
   const [selectedBankId, setSelectedBankId] = useState<string>("");
+  const [filters, setFilters] = useState<DashboardFilters>({});
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<SecurityEventDetail | null>(null);
+  const [simulating, setSimulating] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,16 +40,39 @@ export const OverviewDashboard: React.FC = () => {
       .catch(() => setError("Unable to load bank tenants from backend."));
   }, [user?.bank_id]);
 
-  useEffect(() => {
+  const loadDashboard = useCallback(() => {
     if (!selectedBankId) return;
     setLoading(true);
     setError(null);
     banksApi
-      .dashboard(selectedBankId)
+      .dashboard(selectedBankId, filters)
       .then(setMetrics)
       .catch(() => setError("Unable to load dashboard metrics."))
       .finally(() => setLoading(false));
-  }, [selectedBankId]);
+  }, [selectedBankId, filters]);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
+
+  const handleSimulateEvent = async () => {
+    if (!selectedBankId) return;
+    setSimulating(true);
+    try {
+      await eventsApi.simulate({
+        bank_id: selectedBankId,
+        event_type: "phishing",
+        account_id: `${metrics?.bank.code.slice(-1) || "A"}-9042`,
+        ip_address: "203.0.113.45",
+        suspicious: true,
+      });
+      loadDashboard();
+    } catch {
+      setError("Could not trigger simulated event (Analyst/Admin role required).");
+    } finally {
+      setSimulating(false);
+    }
+  };
 
   if (loading && !metrics) {
     return <div className="text-sm text-slate-400">Loading bank-scoped telemetry...</div>;
@@ -59,6 +85,8 @@ export const OverviewDashboard: React.FC = () => {
   if (!metrics) {
     return <div className="text-sm text-slate-400">No bank telemetry available.</div>;
   }
+
+  const canSimulate = user?.role === "security_analyst" || user?.role === "bank_admin" || user?.role === "platform_admin";
 
   const kpis = [
     { label: "Total Security Events", value: metrics.total_security_events, icon: Activity, color: "text-sky-400" },
@@ -79,19 +107,68 @@ export const OverviewDashboard: React.FC = () => {
           </p>
         </div>
 
-        {banks.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2.5">
+          {banks.length > 1 && (
+            <select
+              value={selectedBankId}
+              onChange={(e) => setSelectedBankId(e.target.value)}
+              className="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-slate-200"
+            >
+              {banks.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name}
+                </option>
+              ))}
+            </select>
+          )}
+
           <select
-            value={selectedBankId}
-            onChange={(e) => setSelectedBankId(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-sm text-slate-200"
+            value={filters.category || ""}
+            onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value || undefined }))}
+            className="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-slate-200"
           >
-            {banks.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.name}
-              </option>
-            ))}
+            <option value="">All Categories</option>
+            <option value="phishing">Phishing</option>
+            <option value="transaction">Transaction</option>
+            <option value="network">Network / API</option>
+            <option value="auth">Authentication</option>
           </select>
-        )}
+
+          <select
+            value={filters.severity || ""}
+            onChange={(e) => setFilters((f) => ({ ...f, severity: e.target.value || undefined }))}
+            className="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-slate-200"
+          >
+            <option value="">All Severities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+
+          <select
+            value={filters.incident_status || ""}
+            onChange={(e) => setFilters((f) => ({ ...f, incident_status: e.target.value || undefined }))}
+            className="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-slate-200"
+          >
+            <option value="">All Incident Status</option>
+            <option value="open">Open</option>
+            <option value="investigating">Investigating</option>
+            <option value="resolved">Resolved</option>
+          </select>
+
+          {canSimulate && (
+            <button
+              type="button"
+              onClick={handleSimulateEvent}
+              disabled={simulating}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-slate-950 font-semibold text-xs transition-colors"
+            >
+              <Play className="w-3.5 h-3.5" />
+              {simulating ? "Simulating..." : "Simulate Live Event"}
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
@@ -113,7 +190,7 @@ export const OverviewDashboard: React.FC = () => {
         <div className="p-5 rounded-xl bg-[#111827] border border-slate-800">
           <h2 className="text-sm font-semibold text-slate-200 mb-4">Events by Category</h2>
           {metrics.threat_distribution.length === 0 ? (
-            <div className="h-56 flex items-center justify-center text-xs text-slate-500">No events recorded yet.</div>
+            <div className="h-56 flex items-center justify-center text-xs text-slate-500">No events match active filters.</div>
           ) : (
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
@@ -131,7 +208,7 @@ export const OverviewDashboard: React.FC = () => {
         <div className="p-5 rounded-xl bg-[#111827] border border-slate-800">
           <h2 className="text-sm font-semibold text-slate-200 mb-4">Incident Severity Distribution</h2>
           {metrics.severity_distribution.length === 0 ? (
-            <div className="h-56 flex items-center justify-center text-xs text-slate-500">No incidents recorded yet.</div>
+            <div className="h-56 flex items-center justify-center text-xs text-slate-500">No incidents match active filters.</div>
           ) : (
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
@@ -159,7 +236,10 @@ export const OverviewDashboard: React.FC = () => {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 p-5 rounded-xl bg-[#111827] border border-slate-800">
-          <h2 className="text-sm font-semibold text-slate-200 mb-4">Recent Bank Security Events</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold text-slate-200">Recent Bank Security Events</h2>
+            <span className="text-[11px] text-slate-400">Click any row to inspect raw telemetry</span>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
@@ -174,7 +254,11 @@ export const OverviewDashboard: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-slate-800/70">
                 {metrics.recent_events.map((ev) => (
-                  <tr key={ev.id}>
+                  <tr
+                    key={ev.id}
+                    onClick={() => eventsApi.detail(ev.id).then(setSelectedEvent).catch(() => {})}
+                    className="cursor-pointer hover:bg-slate-800/40 transition-colors"
+                  >
                     <td className="py-2.5 font-medium text-slate-200 uppercase">{ev.event_type}</td>
                     <td className="py-2.5 text-slate-400">{ev.source}</td>
                     <td className="py-2.5 mono text-slate-300">{ev.account_id || "—"}</td>
@@ -213,6 +297,31 @@ export const OverviewDashboard: React.FC = () => {
           )}
         </div>
       </div>
+
+      {selectedEvent && (
+        <div className="p-5 rounded-xl bg-[#111827] border border-sky-500/40 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-sky-300">
+              Event Telemetry Detail — <span className="mono">{selectedEvent.id}</span>
+            </h3>
+            <button
+              onClick={() => setSelectedEvent(null)}
+              className="text-xs text-slate-400 hover:text-white"
+            >
+              Close
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+            <div><span className="text-slate-400">Category:</span> <span className="uppercase">{selectedEvent.event_type}</span></div>
+            <div><span className="text-slate-400">Account:</span> <span className="mono">{selectedEvent.account_id || "—"}</span></div>
+            <div><span className="text-slate-400">IP:</span> <span className="mono">{selectedEvent.ip_address || "—"}</span></div>
+            <div><span className="text-slate-400">Model:</span> <span className="mono">{selectedEvent.model_name || "—"}</span></div>
+          </div>
+          <pre className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs mono text-slate-300 overflow-x-auto">
+            {JSON.stringify(selectedEvent.raw_features, null, 2)}
+          </pre>
+        </div>
+      )}
     </div>
   );
 };

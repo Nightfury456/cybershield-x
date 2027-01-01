@@ -1,0 +1,11 @@
+{
+  "generator_version": "m2_synthetic_v1",
+  "is_simulated": true,
+  "transaction_count": 54,
+  "security_event_count": 54,
+  "banks": [
+    "BANK_A",
+    "BANK_B",
+    "BANK_C"
+  ]
+}

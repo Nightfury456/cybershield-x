@@ -1,5 +1,15 @@
 import axios from "axios";
-import type { AuditLogItem, BankSummary, DashboardMetrics, TokenResponse, UserProfile } from "../types/api";
+import type {
+  AuditLogItem,
+  BankSummary,
+  DashboardFilters,
+  DashboardMetrics,
+  SecurityEventDetail,
+  SecurityEventSummary,
+  TokenResponse,
+  TransactionItem,
+  UserProfile,
+} from "../types/api";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
@@ -60,8 +70,15 @@ export const banksApi = {
     const { data } = await apiClient.get<BankSummary[]>("/api/banks");
     return data;
   },
-  dashboard: async (bankId: string) => {
-    const { data } = await apiClient.get<DashboardMetrics>(`/api/banks/${bankId}/dashboard`);
+  dashboard: async (bankId: string, filters?: DashboardFilters) => {
+    const params = new URLSearchParams();
+    if (filters?.category) params.set("category", filters.category);
+    if (filters?.severity) params.set("severity", filters.severity);
+    if (filters?.incident_status) params.set("incident_status", filters.incident_status);
+    const qs = params.toString();
+    const { data } = await apiClient.get<DashboardMetrics>(
+      `/api/banks/${bankId}/dashboard${qs ? `?${qs}` : ""}`
+    );
     return data;
   },
   users: async (bankId: string) => {
@@ -73,6 +90,47 @@ export const banksApi = {
 export const auditApi = {
   list: async (limit = 50) => {
     const { data } = await apiClient.get<AuditLogItem[]>(`/api/audit?limit=${limit}`);
+    return data;
+  },
+};
+
+export const eventsApi = {
+  list: async (params?: {
+    bank_id?: string;
+    event_type?: string;
+    risk_level?: string;
+    prediction?: string;
+    search?: string;
+    limit?: number;
+  }) => {
+    const { data } = await apiClient.get<SecurityEventSummary[]>("/api/events", { params });
+    return data;
+  },
+  detail: async (eventId: string) => {
+    const { data } = await apiClient.get<SecurityEventDetail>(`/api/events/${eventId}`);
+    return data;
+  },
+  simulate: async (payload: {
+    bank_id?: string;
+    event_type: string;
+    account_id: string;
+    ip_address: string;
+    suspicious: boolean;
+  }) => {
+    const { data } = await apiClient.post<SecurityEventDetail>("/api/events/simulate", payload);
+    return data;
+  },
+};
+
+export const transactionsApi = {
+  list: async (params?: {
+    bank_id?: string;
+    tx_type?: string;
+    account_id?: string;
+    min_amount?: number;
+    limit?: number;
+  }) => {
+    const { data } = await apiClient.get<TransactionItem[]>("/api/transactions", { params });
     return data;
   },
 };

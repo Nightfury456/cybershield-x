@@ -82,3 +82,47 @@ export interface AuditLogItem {
   details: Record<string, unknown>;
   created_at: string;
 }
+
+export interface SecurityEventSummary {
+  id: string;
+  bank_id: string;
+  event_type: string;
+  source: string;
+  account_id: string | null;
+  ip_address: string | null;
+  device_id: string | null;
+  domain_or_url: string | null;
+  tx_ref: string | null;
+  is_simulated: boolean;
+  occurred_at: string;
+  prediction: string | null;
+  risk_score: number | null;
+  risk_level: string | null;
+}
+
+export interface SecurityEventDetail extends SecurityEventSummary {
+  raw_features: Record<string, unknown>;
+  model_name: string | null;
+  confidence: number | null;
+  feature_attributions: Record<string, unknown> | null;
+}
+
+export interface TransactionItem {
+  id: string;
+  bank_id: string;
+  account_id: string;
+  counterparty_account: string;
+  amount: number;
+  tx_type: string;
+  location: string | null;
+  device_id: string | null;
+  is_simulated: boolean;
+  occurred_at: string;
+}
+
+export interface DashboardFilters {
+  category?: string;
+  severity?: string;
+  incident_status?: string;
+}
+

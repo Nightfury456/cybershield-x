@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -78,6 +80,11 @@ def list_bank_users(
 @router.get("/{bank_id}/dashboard", response_model=DashboardMetrics)
 def get_bank_dashboard(
     bank_id: str,
+    category: str | None = None,
+    severity: str | None = None,
+    incident_status: str | None = None,
+    date_from: datetime | None = None,
+    date_to: datetime | None = None,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -86,22 +93,45 @@ def get_bank_dashboard(
     if bank is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Bank not found")
 
+    event_filters = [SecurityEvent.bank_id == bank_id]
+    if category:
+        event_filters.append(SecurityEvent.event_type == category)
+    if date_from:
+        event_filters.append(SecurityEvent.occurred_at >= date_from)
+    if date_to:
+        event_filters.append(SecurityEvent.occurred_at <= date_to)
+
+    incident_filters = [Incident.bank_id == bank_id]
+    if severity:
+        incident_filters.append(Incident.severity == severity)
+    if incident_status:
+        incident_filters.append(Incident.status == incident_status)
+    if date_from:
+        incident_filters.append(Incident.created_at >= date_from)
+    if date_to:
+        incident_filters.append(Incident.created_at <= date_to)
+
     total_security_events = (
         db.query(func.count(SecurityEvent.id))
-        .filter(SecurityEvent.bank_id == bank_id)
+        .filter(*event_filters)
         .scalar()
         or 0
     )
-    total_alerts = (
+
+    alert_query = (
         db.query(func.count(DetectionResult.id))
-        .filter(DetectionResult.bank_id == bank_id, DetectionResult.prediction == "suspicious")
-        .scalar()
-        or 0
+        .join(SecurityEvent, DetectionResult.event_id == SecurityEvent.id)
+        .filter(*event_filters, DetectionResult.prediction == "suspicious")
     )
+    if severity:
+        alert_query = alert_query.filter(DetectionResult.risk_level == severity)
+    total_alerts = alert_query.scalar() or 0
+
     critical_alerts = (
         db.query(func.count(DetectionResult.id))
+        .join(SecurityEvent, DetectionResult.event_id == SecurityEvent.id)
         .filter(
-            DetectionResult.bank_id == bank_id,
+            *event_filters,
             DetectionResult.prediction == "suspicious",
             DetectionResult.risk_level == "critical",
         )
@@ -110,13 +140,13 @@ def get_bank_dashboard(
     )
     active_incidents = (
         db.query(func.count(Incident.id))
-        .filter(Incident.bank_id == bank_id, Incident.status.in_(["open", "investigating"]))
+        .filter(*incident_filters, Incident.status.in_(["open", "investigating"]))
         .scalar()
         or 0
     )
     resolved_incidents = (
         db.query(func.count(Incident.id))
-        .filter(Incident.bank_id == bank_id, Incident.status == "resolved")
+        .filter(*incident_filters, Incident.status == "resolved")
         .scalar()
         or 0
     )
@@ -134,7 +164,7 @@ def get_bank_dashboard(
 
     category_rows = (
         db.query(SecurityEvent.event_type, func.count(SecurityEvent.id))
-        .filter(SecurityEvent.bank_id == bank_id)
+        .filter(*event_filters)
         .group_by(SecurityEvent.event_type)
         .all()
     )
@@ -144,7 +174,7 @@ def get_bank_dashboard(
 
     severity_rows = (
         db.query(Incident.severity, func.count(Incident.id))
-        .filter(Incident.bank_id == bank_id)
+        .filter(*incident_filters)
         .group_by(Incident.severity)
         .all()
     )
@@ -152,10 +182,15 @@ def get_bank_dashboard(
         SeverityCount(severity=sev, count=cnt) for sev, cnt in severity_rows
     ]
 
-    recent_event_rows = (
+    recent_query = (
         db.query(SecurityEvent, DetectionResult)
         .outerjoin(DetectionResult, DetectionResult.event_id == SecurityEvent.id)
-        .filter(SecurityEvent.bank_id == bank_id)
+        .filter(*event_filters)
+    )
+    if severity:
+        recent_query = recent_query.filter(DetectionResult.risk_level == severity)
+    recent_event_rows = (
+        recent_query
         .order_by(SecurityEvent.occurred_at.desc())
         .limit(8)
         .all()

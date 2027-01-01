@@ -70,7 +70,7 @@ def test_bank_tenant_isolation(client: TestClient):
     # Bank A analyst can view Bank A dashboard
     dash_a = client.get("/api/banks/11111111-1111-4111-8111-111111111111/dashboard", headers=headers)
     assert dash_a.status_code == 200
-    assert dash_a.json()["total_security_events"] == 3
+    assert dash_a.json()["total_security_events"] == 21
     assert dash_a.json()["active_incidents"] == 1
 
     # Bank A analyst must be blocked from Bank B dashboard

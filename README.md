@@ -5,7 +5,8 @@
 > **Academic Notice:** CyberShield X is a controlled academic prototype simulating three independent banking tenants (`Bank A`, `Bank B`, `Bank C`). It uses synthetic and public academic datasets and never connects to real banking infrastructure or real customer data.
 
 ## Project Status
-- **Milestone 1 (Complete / In Progress):** Monorepo setup, PostgreSQL/SQLAlchemy 12-table schema + Alembic migrations, JWT authentication + RBAC, 3 simulated bank tenants, React dark SOC dashboard foundation, and Docker/cloud deployment configuration.
+- **Milestone 1 (Complete):** Monorepo setup, PostgreSQL/SQLAlchemy 12-table schema + Alembic migrations, JWT authentication + RBAC, 3 simulated bank tenants, React dark SOC dashboard foundation, and Docker/cloud deployment configuration.
+- **Milestone 2 (Complete):** Deterministic 3-bank synthetic data generator (`datasets/synthetic/`), `/api/events`, `/api/transactions`, `/api/events/simulate`, dashboard query filters, Security Events Explorer, and cross-bank isolation tests.
 
 ## Architecture Overview
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS + Recharts + Lucide Icons (`frontend/`)
