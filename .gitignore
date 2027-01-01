@@ -1,0 +1,53 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node & Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local Databases & Storage
+*.db
+*.sqlite
+*.sqlite3
+storage/reports/*
+storage/evidence/*
+!storage/.gitkeep
+!storage/reports/.gitkeep
+!storage/evidence/.gitkeep
+
+# Datasets & Large Model Binaries
+datasets/raw/*
+datasets/processed/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+models/*.joblib
+models/*.pkl
+models/*.pt
+models/*.bin
+models/*.faiss
+!models/.gitkeep
+
+# Blockchain build cache
+blockchain/out/
+blockchain/cache/
+blockchain/broadcast/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

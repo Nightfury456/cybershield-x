@@ -1,0 +1,2084 @@
+will go with your recommendation 
+and in the end provide me a detailed explanation and everything on what we are making so that i can put this on antigravity to start creating the project
+Perfect. We'll finalise the direction as CyberShield X — an AI-first, multi-bank collaborative cybersecurity platform supported by blockchain-based trust and evidence verification.
+
+I recommend one important architectural decision: we will simulate three independent banks inside one application initially, using separate datasets, configurations and access controls. We will use a local Ethereum-compatible blockchain for development. This gives us a realistic demonstration without the complexity and cost of deploying a production banking network.
+
+Below is the complete project blueprint. I've structured it so that you can understand the project, explain it to your faculty, and then give the final specification to Antigravity to begin development.
+
+PART 1 — Understanding what we are building
+1. Project identity
+Project name: CyberShield X
+
+Full title:
+
+CyberShield X: An AI-Powered Multi-Bank Collaborative Cyber Threat Detection and Investigation Framework with Blockchain-Based Evidence Integrity.
+
+Domain:
+
+Artificial Intelligence and Machine Learning
+Cybersecurity
+Generative AI and Retrieval-Augmented Generation
+Blockchain and Distributed Systems
+Project type: Full-stack AI-powered cybersecurity platform with a simulated multi-organisation environment.
+
+What exactly is CyberShield X?
+Imagine three banks:
+
+Bank A
+Bank B
+Bank C
+Each bank has its own customers, transactions, login activities, network logs and security events.
+
+All three banks face different cybersecurity threats.
+
+Bank A detects a phishing campaign targeting its customers.
+
+Bank B detects suspicious login activity.
+
+Bank C has not detected anything yet.
+
+Normally, these banks may have separate security monitoring systems and intelligence-sharing arrangements.
+
+We want to build a platform where:
+
+Each bank independently monitors its environment using AI.
+AI models identify suspicious activity.
+A threat correlation engine connects related events.
+A GenAI assistant helps investigate the detected incidents.
+Banks can share verified threat intelligence with one another.
+Blockchain maintains tamper-evident records of shared intelligence and investigation evidence.
+Other participating banks can use received intelligence to identify similar threats.
+In simple words: We are building an intelligent cybersecurity collaboration platform that helps multiple banks detect threats, investigate incidents and share verified threat intelligence.
+
+PART 2 — The real-world problem we are solving
+2. Problem statement
+Modern banking institutions face different types of cybersecurity threats:
+
+Phishing attacks
+Account takeovers
+Suspicious financial transactions
+Credential theft
+API abuse
+Network intrusions
+Coordinated cyberattacks
+These threats can generate alerts across different security systems.
+
+Consider this example.
+
+Scenario: A coordinated banking attack
+Step 1 — Phishing attack
+
+An attacker creates a fake banking website and sends phishing emails to customers of Bank A.
+
+Our phishing detection model identifies a suspicious URL.
+
+Step 2 — Suspicious login
+
+A customer account subsequently experiences an unusual login attempt.
+
+Our authentication anomaly detector identifies the suspicious behaviour.
+
+Step 3 — Suspicious transaction
+
+The same account attempts an unusual financial transaction.
+
+Our transaction anomaly detector raises another alert.
+
+Step 4 — Threat correlation
+
+Our correlation engine connects these events using available indicators such as:
+
+Account ID
+IP address
+Timestamp
+Device identifier
+Suspicious URL
+Transaction reference
+It identifies a possible relationship between the events and creates a unified incident.
+
+Step 5 — AI investigation
+
+The GenAI assistant analyses the incident and produces an investigation report explaining:
+
+What happened?
+Which events are related?
+Why was the incident classified as high risk?
+What evidence supports the conclusion?
+Which attack techniques might be involved?
+What actions should the security analyst consider?
+Step 6 — Collaborative intelligence sharing
+
+Bank A publishes an approved threat indicator.
+
+Bank B and Bank C receive the indicator and can check whether similar activity exists in their own environments.
+
+Step 7 — Blockchain verification
+
+The blockchain records a cryptographic hash of the shared intelligence record and relevant evidence metadata.
+
+Other participants can verify whether the record has been modified since it was anchored.
+
+This is the central demonstration of CyberShield X.
+
+PART 3 — Final system architecture
+3. Overall architecture
+The system will contain six primary modules.
+
+Module 1: AI-Based Threat Detection Engine
+This module detects suspicious activity across different banking security layers.
+
+We will implement three main detection systems.
+
+A. Phishing Detection
+
+Purpose: Identify malicious URLs and suspicious emails.
+
+Input:
+
+URL
+Email subject
+Email body
+Sender information
+URL characteristics
+Potential features:
+
+URL length
+Number of special characters
+Suspicious domain patterns
+HTTPS usage
+Domain age, where available
+Email language patterns
+Suspicious links
+Models:
+
+Random Forest
+XGBoost
+Logistic Regression
+TF-IDF or Transformer-based text classification
+Output:
+
+Benign or suspicious classification
+Prediction confidence
+Risk score
+Important contributing features
+We should start with URL classification using a public dataset and add email classification after the first model works.
+
+B. Financial Transaction Anomaly Detection
+
+Purpose: Identify potentially fraudulent transactions.
+
+Dataset: PaySim.
+
+Features may include:
+
+Transaction amount
+Transaction type
+Transaction frequency
+Sender account behaviour
+Receiver account behaviour
+Balance changes
+Unusual transaction patterns
+Models:
+
+Isolation Forest
+Random Forest
+XGBoost
+Autoencoder as an optional extension
+Output:
+
+Normal or suspicious classification
+Anomaly score
+Risk level
+Explanation of suspicious features
+C. Network and API Anomaly Detection
+
+Purpose: Identify suspicious network activity and unusual API behaviour.
+
+Dataset: CIC-IDS2017, supplemented with synthetic banking API logs.
+
+Features may include:
+
+Connection frequency
+Request volume
+Failed authentication attempts
+Protocol characteristics
+Traffic volume
+Unusual request patterns
+Access behaviour
+Models:
+
+Random Forest
+XGBoost
+Isolation Forest
+Output:
+
+Normal or suspicious classification
+Attack category, where the model supports it
+Risk score
+Important: The three models should operate independently before we combine their outputs.
+
+That allows us to evaluate their individual performance and compare it against the integrated system.
+
+Module 2: Intelligent Threat Correlation Engine
+This is one of the most important components.
+
+Individual detection models generate alerts.
+
+The correlation engine connects those alerts into potentially related incidents.
+
+For example:
+
+Event	Bank	Indicator	Risk
+Phishing URL detected	A	suspicious-site.com	High
+Unusual login	A	IP: 192.0.2.10	High
+Suspicious transaction	A	Account: A102	High
+Unusual API activity	A	IP: 192.0.2.10	Medium
+The correlation engine analyses the events and determines whether there is sufficient evidence to group them into one incident.
+
+How will it work?
+
+Initially, we will use rule-based correlation:
+
+Same account identifier
+Same IP address
+Related device identifiers
+Temporal proximity
+Shared suspicious URL or domain
+Related transaction references
+We will assign weights to the relationships and calculate a correlation score.
+
+Later, we can introduce graph-based correlation if time permits.
+
+The output will be an incident containing:
+
+Incident ID
+Bank ID
+Related event IDs
+Incident timeline
+Risk score
+Correlation explanation
+Potential attack sequence
+We must distinguish between a correlated incident and a confirmed attack. A correlation score is evidence of a relationship, not proof of attacker identity or intent.
+
+Module 3: GenAI Investigation Assistant
+This module uses Generative AI and RAG.
+
+Its purpose is to help a security analyst understand an incident.
+
+Instead of merely displaying:
+
+"Suspicious transaction detected."
+
+The assistant should explain:
+
+"An unusual transaction was detected following suspicious authentication activity. The account also had a related phishing indicator. These events occurred within the configured correlation window, suggesting a possible account compromise. Further investigation is recommended."
+
+RAG architecture
+
+We will create a knowledge base containing:
+
+MITRE ATT&CK
+OWASP documentation
+NIST cybersecurity documentation
+Relevant CERT-In advisories
+Security investigation guidelines
+Our own curated incident knowledge
+The workflow:
+
+Incident Information
+        |
+        v
+Incident Context Builder
+        |
+        v
+Retrieve Relevant Knowledge
+        |
+        v
+Vector Database (FAISS)
+        |
+        v
+LLM
+        |
+        v
+Evidence-Grounded Analysis
+        |
+        v
+Investigation Report
+The assistant should support questions such as:
+
+Why was this incident classified as high risk?
+Which events are connected?
+What evidence supports this conclusion?
+What attack techniques might be involved?
+What should the security analyst investigate next?
+Has this threat indicator appeared in another bank?
+Important design rule: The LLM must not invent evidence. It should use the actual incident data and retrieved documentation, clearly distinguishing observed facts from hypotheses and recommendations.
+
+Module 4: Blockchain-Based Evidence Integrity
+This is where blockchain becomes meaningful.
+
+We are not using blockchain to detect cyberattacks.
+
+We are using it to provide tamper-evident records of evidence and shared threat intelligence.
+
+Suppose Bank A generates an investigation report.
+
+We calculate its SHA-256 hash.
+
+Example:
+
+Report:
+incident_A102.pdf
+
+SHA-256:
+a83f9c...d712
+We then record the following information on the blockchain:
+
+Field	Purpose
+Incident ID	Identifies the incident
+Bank ID	Identifies the submitting bank
+Evidence hash	Verifies evidence integrity
+Report hash	Verifies report integrity
+Timestamp	Records when the hash was anchored
+Record type	Identifies evidence or intelligence
+Status	Indicates the record's current state
+The actual report and sensitive evidence remain off-chain.
+
+Verification example
+
+Bank A generates a report.
+The system calculates its hash.
+The hash is anchored on the blockchain.
+Someone subsequently modifies the report.
+The system recalculates the hash.
+The new hash does not match the original blockchain record.
+The system displays an integrity verification failure.
+This demonstrates tamper detection.
+
+We will use:
+
+Solidity
+Foundry
+Anvil local blockchain
+ethers.js or Web3.py
+SHA-256
+A conventional database can store the same information, but blockchain gives independent participants a shared verification mechanism without requiring them to rely exclusively on one administrator-controlled database.
+
+Module 5: Multi-Bank Collaborative Intelligence Network
+This is what distinguishes our proposed architecture from a single-bank monitoring application.
+
+We will simulate three participating banks.
+
+Bank	Environment	Responsibility
+Bank A	Independent	Detects and reports threats
+Bank B	Independent	Detects and receives threat intelligence
+Bank C	Independent	Detects and receives threat intelligence
+Each bank has its own:
+
+Transaction dataset
+Network activity
+Login records
+Detection results
+Incidents
+Investigation reports
+When a bank identifies a threat, it can submit an intelligence record for sharing.
+
+The record should use a STIX-compatible structure.
+
+For example:
+
+{
+  "type": "indicator",
+  "spec_version": "2.1",
+  "id": "indicator--example",
+  "name": "Suspicious Banking URL",
+  "pattern_type": "stix",
+  "pattern": "[url:value = 'https://example-malicious.com']",
+  "labels": ["phishing"],
+  "confidence": 85
+}
+
+This is an illustrative record; the actual implementation must follow STIX 2.1 validation requirements.
+
+Sharing workflow
+
+Bank A Detects Threat
+         |
+         v
+AI Investigation
+         |
+         v
+Threat Intelligence Record
+         |
+         v
+Bank A Approves Sharing
+         |
+         v
+Hash Generated
+         |
+         v
+Blockchain Record Created
+         |
+         v
+Banks B and C Receive Record
+         |
+         v
+Local Threat Indicator Matching
+         |
+         v
+New Alerts if Matching Activity Exists
+We should use authenticated bank identities and access control.
+
+For our prototype, this can be implemented using simulated bank identities, backend authorisation and blockchain wallet addresses.
+
+We will not share:
+
+Customer names
+Real account numbers
+Raw banking transactions
+Personal information
+Confidential investigation reports
+Only approved threat indicators and the minimum metadata needed for verification should be exchanged.
+
+Module 6: Security Operations Dashboard
+The frontend will be built using React.
+
+It should look like a professional security operations centre rather than a generic college project dashboard.
+
+Main sections:
+
+Overview Dashboard
+Bank Management
+Threat Detection
+Transaction Monitoring
+Network Monitoring
+Incident Investigation
+AI Investigation Assistant
+Threat Intelligence Sharing
+Blockchain Verification
+Audit Trail
+The dashboard should show:
+
+Total alerts
+Critical alerts
+Active incidents
+Threats by category
+Bank-wise security status
+Recent incident timeline
+Intelligence shared between banks
+Blockchain verification results
+PART 4 — Technical architecture and implementation decisions
+4. Final technology stack
+Layer	Technology	Purpose
+Frontend	React.js + TypeScript	Dashboard
+UI	Tailwind CSS	Styling
+Charts	Recharts	Visual analytics
+Backend	Python + FastAPI	APIs and business logic
+ML	Scikit-learn	Threat detection
+Gradient boosting	XGBoost	Classification
+Deep learning	PyTorch	Optional advanced models
+NLP	Hugging Face	Text classification
+GenAI	LLM API / local model	Investigation assistant
+RAG	LangChain	Retrieval pipeline
+Embeddings	Sentence Transformers	Text embeddings
+Vector DB	FAISS	Knowledge retrieval
+Explainability	SHAP	Model explanations
+Database	PostgreSQL	Application data
+Blockchain	Ethereum-compatible EVM	Evidence records
+Smart contracts	Solidity	Blockchain functionality
+Blockchain development	Foundry + Anvil	Local deployment
+Blockchain integration	ethers.js	Frontend/backend interaction
+File storage	Local storage initially	Reports and evidence
+Deployment	Docker	Containerisation
+Architecture decision: blockchain
+We will initially use a local EVM network through Anvil.
+
+We do not need to deploy on Ethereum mainnet or spend money on transactions.
+
+Our application will simulate three independent banks interacting with a shared blockchain registry.
+
+A future extension could migrate the system to a permissioned consortium network.
+
+Architecture decision: federated learning
+I recommend not implementing federated learning in the first version.
+
+It would introduce additional complexity involving:
+
+Local model training
+Model update exchange
+Aggregation
+Privacy and poisoning risks
+Evaluation across multiple participants
+It is a good future research extension, but our existing architecture already has enough technical depth.
+
+PART 5 — Database design
+5. Core database entities
+We will use PostgreSQL.
+
+The initial schema should include the following tables.
+
+Table	Important fields	Purpose
+banks	id, name, wallet_address, status	Participating banks
+users	id, bank_id, email, password_hash, role	Authentication
+transactions	id, bank_id, amount, type, timestamp	Banking transaction data
+security_events	id, bank_id, event_type, source, timestamp, features	Security events
+detection_results	id, event_id, model_name, prediction, risk_score	ML predictions
+incidents	id, bank_id, title, severity, status, correlation_score	Correlated incidents
+incident_events	incident_id, event_id	Incident relationships
+investigation_reports	id, incident_id, content, report_hash	Investigation reports
+threat_indicators	id, bank_id, type, value, confidence, status	Threat intelligence
+shared_intelligence	id, source_bank_id, indicator_id, blockchain_tx	Shared indicators
+blockchain_records	id, record_type, record_hash, transaction_hash, timestamp	Verification references
+audit_logs	id, user_id, action, timestamp	Application audit trail
+We should enforce bank-level access control in the backend so one bank cannot access another bank's private data.
+
+PART 6 — Project evaluation and research contribution
+6. What makes this a research project?
+We need to evaluate whether the integrated system provides measurable benefits.
+
+Our experiments should include:
+
+Experiment	Comparison	What we learn
+1	Individual detection vs combined detection	Value of multi-layer monitoring
+2	Isolated alerts vs correlated incidents	Effectiveness of event correlation
+3	LLM vs RAG + LLM	Value of retrieved security knowledge
+4	No intelligence sharing vs shared intelligence	Whether collaboration improves threat awareness
+5	Database-only report vs blockchain-anchored report	Evidence integrity verification benefits
+Evaluation metrics
+Machine learning
+
+Accuracy
+Precision
+Recall
+F1-score
+False positive rate
+Confusion matrix
+Correlation
+
+Event-linking precision and recall
+Incident reconstruction accuracy
+False correlation rate
+GenAI
+
+Evidence grounding
+Factual consistency
+Report completeness
+Human evaluation of usefulness
+Blockchain
+
+Successful verification rate
+Verification latency
+Transaction latency
+Gas consumption
+Collaborative intelligence
+
+Intelligence-sharing latency
+Successful indicator delivery
+Indicator matching accuracy
+Cross-bank detection improvement
+We must avoid assuming that adding more modules automatically improves detection. Our experiments should demonstrate what actually improves and where the limitations are.
+
+PART 7 — Development roadmap
+I recommend building the project in the following order.
+
+Phase	Development	Deliverable
+1	Project setup and architecture	Working frontend/backend/database
+2	Three simulated banks	Independent bank environments
+3	Phishing detection	First trained ML model
+4	Transaction detection	Transaction anomaly model
+5	Network detection	Network anomaly model
+6	Threat correlation	Unified incident generation
+7	GenAI + RAG	Investigation assistant
+8	Blockchain	Evidence integrity contract
+9	Collaborative sharing	Bank-to-bank intelligence exchange
+10	Dashboard integration	Complete application
+11	Evaluation	Experimental results
+12	Documentation	Synopsis, report and research paper
+My advice: Build a working end-to-end version early. For example, get one phishing detection result into the dashboard, create an incident, generate a report and anchor its hash on the blockchain. Then expand the system.
+
+Do not spend several weeks building separate components without integrating them.
+
+PART 8 — Complete project specification for Antigravity
+This is the master specification I recommend giving to Antigravity.
+
+It explains the project, architecture, modules, technology stack, development expectations and implementation boundaries.
+
+You can paste it as the main project instruction.
+
+CYBERSHIELD X
+Master Project Specification and Development Instructions
+1. PROJECT OVERVIEW
+Build a full-stack AI-powered cybersecurity platform named CyberShield X.
+
+Official title:
+
+"CyberShield X: An AI-Powered Multi-Bank Collaborative Cyber Threat Detection and Investigation Framework with Blockchain-Based Evidence Integrity."
+
+CyberShield X is an academic major project that simulates a collaborative cybersecurity environment involving three independent banking institutions.
+
+The platform should allow multiple simulated banks to:
+
+Monitor their own banking security environments.
+
+Detect phishing attempts.
+
+Identify suspicious financial transactions.
+
+Detect abnormal network and API activity.
+
+Correlate suspicious events into potential security incidents.
+
+Investigate incidents using a RAG-powered GenAI assistant.
+
+Generate structured security investigation reports.
+
+Share approved threat intelligence with other banks.
+
+Verify the integrity of shared threat intelligence and investigation evidence using blockchain.
+
+The project must be AI-first. Blockchain is a supporting technology used for evidence integrity, provenance and collaborative trust.
+
+This is a controlled academic prototype, not a production banking security system.
+
+Do not connect to real banking infrastructure, real customer accounts or live financial systems.
+
+2. CORE ARCHITECTURAL PRINCIPLE
+Implement three simulated banks:
+
+Bank A
+
+Bank B
+
+Bank C
+
+Each bank must have an independent simulated environment.
+
+Each bank should have:
+
+Its own transactions.
+
+Its own security events.
+
+Its own login records.
+
+Its own network/API logs.
+
+Its own detection results.
+
+Its own incidents.
+
+Its own investigation reports.
+
+Its own bank users and roles.
+
+Bank-level data access must be enforced by the backend.
+
+A bank must not be able to access another bank's private transactions or raw security logs.
+
+Only explicitly approved threat intelligence should be shared between participating banks.
+
+Initially, implement the three banks as separate tenants inside one application. Do not create three independent production deployments.
+
+Use a shared local EVM blockchain as the common verification layer.
+
+3. TECHNOLOGY STACK
+Frontend:
+
+React
+
+TypeScript
+
+Vite
+
+Tailwind CSS
+
+Recharts
+
+React Router
+
+Axios
+
+Lucide React icons
+
+Backend:
+
+Python
+
+FastAPI
+
+Pydantic
+
+SQLAlchemy
+
+PostgreSQL
+
+Alembic
+
+Artificial Intelligence:
+
+Scikit-learn
+
+XGBoost
+
+Pandas
+
+NumPy
+
+PyTorch where required
+
+Hugging Face Transformers
+
+Sentence Transformers
+
+SHAP
+
+Generative AI:
+
+LangChain
+
+FAISS
+
+LLM API integration
+
+Configurable embedding model
+
+Blockchain:
+
+Solidity
+
+Foundry
+
+Anvil
+
+ethers.js
+
+SHA-256 hashing
+
+Infrastructure:
+
+Docker
+
+Docker Compose
+
+Environment variables
+
+Local development environment
+
+Do not make the entire application dependent on paid APIs.
+
+Provide an alternative mock or local mode when an LLM API key is unavailable.
+
+4. FRONTEND REQUIREMENTS
+Build a polished, professional Security Operations Centre dashboard.
+
+The visual design should resemble a modern enterprise cybersecurity monitoring platform.
+
+Design characteristics:
+
+Dark cybersecurity-themed interface.
+
+Professional typography.
+
+Clear information hierarchy.
+
+Consistent spacing.
+
+Responsive layout.
+
+Sidebar navigation.
+
+Interactive charts.
+
+Tables with sorting and filtering.
+
+Severity badges.
+
+Status indicators.
+
+Search functionality.
+
+Loading, error and empty states.
+
+Reusable UI components.
+
+Avoid excessive animations, unnecessary gradients and decorative elements that reduce readability.
+
+Main application pages
+Login
+
+Overview Dashboard
+
+Bank Management
+
+Threat Detection
+
+Phishing Analysis
+
+Transaction Monitoring
+
+Network Monitoring
+
+Security Incidents
+
+Incident Investigation
+
+AI Investigation Assistant
+
+Threat Intelligence Sharing
+
+Blockchain Verification
+
+Audit Trail
+
+System Settings
+
+Overview Dashboard
+Display:
+
+Total security events.
+
+Total alerts.
+
+Critical alerts.
+
+Active incidents.
+
+Resolved incidents.
+
+Number of shared indicators.
+
+Number of participating banks.
+
+Recent suspicious activities.
+
+Threat distribution by category.
+
+Incident severity distribution.
+
+Bank-wise threat activity.
+
+Recent blockchain verification records.
+
+Add filters for:
+
+Bank.
+
+Date range.
+
+Threat category.
+
+Severity.
+
+Incident status.
+
+All displayed metrics must come from the backend. Do not hardcode dashboard statistics.
+
+5. AUTHENTICATION AND BANK MANAGEMENT
+Implement simulated bank authentication.
+
+Provide three initial bank identities:
+
+Bank A
+
+Bank B
+
+Bank C
+
+Each bank should have a dashboard scoped to its own data.
+
+Implement role-based access control:
+
+Bank Administrator
+
+Security Analyst
+
+Auditor
+
+Suggested permissions:
+
+Bank Administrator:
+
+Manage bank users.
+
+View bank-specific security information.
+
+Approve threat intelligence sharing.
+
+View bank-specific audit records.
+
+Security Analyst:
+
+View security events.
+
+Investigate incidents.
+
+Generate investigation reports.
+
+Propose threat intelligence records.
+
+Auditor:
+
+View approved evidence records.
+
+Verify blockchain hashes.
+
+Review relevant audit history.
+
+A platform-level administrator may manage the simulated environment and view cross-bank operational statistics.
+
+Never rely only on frontend restrictions. Enforce all permissions in FastAPI.
+
+Use secure password hashing and proper authentication.
+
+For the initial academic prototype, use JWT authentication with appropriately configured expiration and refresh handling.
+
+6. AI THREAT DETECTION MODULE
+Implement three independent AI detection pipelines.
+
+A. PHISHING DETECTION
+Purpose:
+Identify suspicious URLs and phishing emails.
+
+Initial implementation:
+
+URL classification.
+
+Potential input features:
+
+URL length.
+
+Domain characteristics.
+
+Number of subdomains.
+
+Special character frequency.
+
+Suspicious keywords.
+
+HTTPS usage.
+
+IP address in URL.
+
+Path length.
+
+Query parameter count.
+
+Models:
+
+Logistic Regression baseline.
+
+Random Forest.
+
+XGBoost.
+
+Evaluate models using:
+
+Accuracy.
+
+Precision.
+
+Recall.
+
+F1-score.
+
+Confusion matrix.
+
+The system should return:
+
+Prediction.
+
+Confidence score.
+
+Risk level.
+
+Important contributing features.
+
+Model name.
+
+Add email phishing classification as a later extension using TF-IDF or a suitable transformer.
+
+B. TRANSACTION ANOMALY DETECTION
+Use PaySim as an initial public dataset.
+
+Build a pipeline that detects potentially suspicious transactions.
+
+Features can include:
+
+Transaction amount.
+
+Transaction type.
+
+Sender balance.
+
+Receiver balance.
+
+Transaction frequency.
+
+Account activity patterns.
+
+Time-related features.
+
+Models:
+
+Isolation Forest.
+
+Random Forest.
+
+XGBoost.
+
+Provide:
+
+Normal or suspicious classification.
+
+Anomaly score.
+
+Risk level.
+
+Explanation of the relevant transaction characteristics.
+
+Do not label every anomaly as confirmed fraud.
+
+C. NETWORK AND API ANOMALY DETECTION
+Use CIC-IDS2017 and synthetic banking API logs.
+
+Analyse features such as:
+
+Request frequency.
+
+Failed login count.
+
+Connection frequency.
+
+Traffic volume.
+
+Protocol characteristics.
+
+Unusual access patterns.
+
+Request bursts.
+
+Models:
+
+Random Forest.
+
+XGBoost.
+
+Isolation Forest.
+
+Provide:
+
+Predicted category.
+
+Risk score.
+
+Relevant features.
+
+Detection timestamp.
+
+Create separate training and inference pipelines.
+
+Save trained models and preprocessing pipelines so that the backend does not retrain models on every request.
+
+Provide clear instructions for obtaining datasets. Do not invent dataset results.
+
+If the actual datasets are unavailable during development, implement clearly labelled synthetic demo data. Never present synthetic results as results from a real dataset.
+
+7. THREAT CORRELATION ENGINE
+This is a core research component.
+
+Implement an engine that connects suspicious events across security layers.
+
+Initial implementation should use explainable rule-based correlation.
+
+Potential correlation attributes:
+
+Bank ID.
+
+Account identifier.
+
+IP address.
+
+Device identifier.
+
+Suspicious domain.
+
+Transaction reference.
+
+Timestamp.
+
+Event type.
+
+Use configurable correlation windows.
+
+Calculate a correlation score using weighted relationships.
+
+For example:
+
+Same account: high relationship weight.
+
+Same IP address: high relationship weight.
+
+Same suspicious domain: high relationship weight.
+
+Events within a short time interval: additional weight.
+
+Related transaction activity: additional weight.
+
+Create configurable rules rather than scattering correlation logic throughout the application.
+
+When a sufficiently strong relationship is detected, create a potential incident.
+
+Every incident should contain:
+
+Unique incident ID.
+
+Bank ID.
+
+Title.
+
+Description.
+
+Severity.
+
+Status.
+
+Correlation score.
+
+Related security event IDs.
+
+Incident timeline.
+
+Reasons for correlation.
+
+Creation timestamp.
+
+The interface should display the connected events in chronological order.
+
+Clearly distinguish:
+
+Detected event.
+
+Correlated event.
+
+Suspected attack sequence.
+
+Confirmed finding, where independently validated.
+
+Do not claim that correlation alone proves a cyberattack occurred.
+
+A graph-based correlation engine can be added later as an enhancement.
+
+8. EXPLAINABLE AI
+Integrate SHAP where suitable.
+
+Provide explanations for the model predictions.
+
+Examples:
+
+URL length contributed to the phishing prediction.
+
+Unusual transaction amount contributed to the anomaly score.
+
+Excessive failed requests contributed to the API anomaly score.
+
+Display feature contributions in an understandable format.
+
+The explanation must be derived from actual model output and available features.
+
+Do not generate fabricated SHAP explanations.
+
+9. GENERATIVE AI INVESTIGATION ASSISTANT
+Build an investigation assistant using RAG.
+
+Knowledge sources should include:
+
+MITRE ATT&CK.
+
+OWASP documentation.
+
+NIST cybersecurity documentation.
+
+Relevant CERT-In advisories.
+
+Curated cybersecurity investigation guidelines.
+
+The knowledge base should be stored and indexed using embeddings and FAISS.
+
+Build the RAG pipeline:
+
+Load documents.
+
+Clean document text.
+
+Split into meaningful chunks.
+
+Generate embeddings.
+
+Store embeddings in FAISS.
+
+Retrieve relevant chunks during investigation.
+
+Combine retrieved knowledge with actual incident evidence.
+
+Send the context to the LLM.
+
+Generate an evidence-grounded response.
+
+The assistant should support:
+
+Incident summarisation.
+
+Attack technique identification.
+
+Risk explanation.
+
+Evidence analysis.
+
+Recommended investigation steps.
+
+Suggested mitigation measures.
+
+Analyst questions.
+
+Suggested questions:
+
+Why was this incident classified as high risk?
+
+Which events are related?
+
+What evidence supports the incident?
+
+What attack techniques might be involved?
+
+What should the analyst investigate next?
+
+Has this threat indicator appeared in another bank?
+
+Every generated investigation report should contain:
+
+Executive summary.
+
+Incident information.
+
+Observed evidence.
+
+Correlated events.
+
+Potential attack classification.
+
+Risk assessment.
+
+Retrieved knowledge references.
+
+Recommended investigation actions.
+
+Suggested mitigation measures.
+
+Limitations and uncertainty.
+
+Critical requirements:
+
+Do not fabricate events.
+
+Do not invent IP addresses or account identifiers.
+
+Distinguish evidence from hypotheses.
+
+Cite retrieved knowledge sources where available.
+
+Clearly identify when information is insufficient.
+
+Never treat an LLM-generated claim as verified security evidence.
+
+Implement a mock investigation mode when the LLM API key is unavailable.
+
+10. BLOCKCHAIN EVIDENCE INTEGRITY MODULE
+Implement a Solidity smart contract for recording and verifying evidence hashes.
+
+Use Foundry for development and Anvil as the local blockchain.
+
+The contract should support:
+
+Registering a bank.
+
+Registering an evidence hash.
+
+Recording a threat intelligence hash.
+
+Recording a timestamp.
+
+Recording a submitting bank identity.
+
+Retrieving an evidence record.
+
+Verifying an evidence record.
+
+Emitting relevant blockchain events.
+
+Store only minimal metadata and cryptographic hashes on-chain.
+
+Never store:
+
+Customer information.
+
+Raw banking transactions.
+
+Passwords.
+
+Confidential investigation reports.
+
+Sensitive personal information.
+
+Use SHA-256 to calculate evidence hashes.
+
+The off-chain system should store the actual reports and evidence files.
+
+For the initial version, local storage is acceptable. Design the storage interface so encrypted cloud or IPFS storage can be added later.
+
+Verification workflow
+Generate an investigation report.
+
+Calculate its SHA-256 hash.
+
+Submit the hash to the smart contract.
+
+Store the blockchain transaction hash in PostgreSQL.
+
+Allow an authorised user to upload or select the report for verification.
+
+Recalculate the hash.
+
+Compare it against the on-chain record.
+
+Display VERIFIED or INTEGRITY MISMATCH.
+
+A hash match establishes that the checked file matches the anchored content. It does not establish that the original report was factually correct.
+
+Do not overwrite old evidence records. Record new versions or new status events instead.
+
+Implement appropriate access control and transaction error handling.
+
+11. COLLABORATIVE THREAT INTELLIGENCE SHARING
+Implement a sharing mechanism between Bank A, Bank B and Bank C.
+
+Use a STIX-compatible representation based on STIX 2.1.
+
+A shared intelligence record should contain only approved threat indicators and relevant metadata.
+
+Potential fields:
+
+Indicator ID.
+
+Indicator type.
+
+Indicator value.
+
+Threat category.
+
+Confidence score.
+
+Source bank.
+
+Creation timestamp.
+
+Expiration timestamp.
+
+Sharing status.
+
+Blockchain verification reference.
+
+Examples:
+
+Malicious URL.
+
+Suspicious domain.
+
+Suspicious IP address.
+
+Known attack pattern.
+
+Relevant file hash.
+
+Sharing workflow
+A bank detects a suspicious indicator.
+
+An analyst reviews it.
+
+The analyst proposes it for sharing.
+
+An authorised bank administrator approves it.
+
+The application creates a canonical intelligence record.
+
+The system calculates its hash.
+
+The hash is anchored on-chain.
+
+The intelligence record is distributed to other participating banks.
+
+Receiving banks can validate its integrity.
+
+Receiving banks match the indicator against their local security events.
+
+The application must distinguish between:
+
+Received intelligence.
+
+Integrity-verified intelligence.
+
+Locally matched intelligence.
+
+Independently confirmed threats.
+
+Do not automatically treat every shared indicator as trustworthy.
+
+Include:
+
+Source identity.
+
+Confidence.
+
+Expiration.
+
+Approval status.
+
+Provenance.
+
+Use backend APIs initially for distributing shared records.
+
+The blockchain acts as a shared verification and audit layer. It is not the storage location for raw intelligence.
+
+Design the sharing system so that a future TAXII integration is possible.
+
+12. DATABASE DESIGN
+Use PostgreSQL with SQLAlchemy and Alembic.
+
+Create appropriate models and migrations.
+
+Initial tables:
+
+banks
+
+users
+
+transactions
+
+security_events
+
+detection_results
+
+incidents
+
+incident_events
+
+investigation_reports
+
+threat_indicators
+
+shared_intelligence
+
+blockchain_records
+
+audit_logs
+
+Use foreign keys, indexes and timestamps.
+
+Add bank_id to all bank-owned data records.
+
+Enforce bank-level access control in all relevant database queries and API routes.
+
+Use UUIDs for major application entities where appropriate.
+
+Store model metadata and report references separately from raw files.
+
+13. BACKEND API DESIGN
+Create clean REST APIs.
+
+Suggested route groups:
+
+Authentication:
+
+POST /api/auth/login
+
+POST /api/auth/refresh
+
+GET /api/auth/me
+
+Banks:
+
+GET /api/banks
+
+GET /api/banks/{bank_id}
+
+GET /api/banks/{bank_id}/dashboard
+
+Threat detection:
+
+POST /api/detection/phishing
+
+POST /api/detection/transaction
+
+POST /api/detection/network
+
+GET /api/detection/results
+
+Events:
+
+GET /api/events
+
+GET /api/events/{event_id}
+
+Incidents:
+
+GET /api/incidents
+
+GET /api/incidents/{incident_id}
+
+POST /api/incidents/{incident_id}/investigate
+
+PATCH /api/incidents/{incident_id}/status
+
+AI investigation:
+
+POST /api/ai/investigate
+
+POST /api/ai/chat
+
+GET /api/ai/reports/{report_id}
+
+Threat intelligence:
+
+POST /api/intelligence/propose
+
+POST /api/intelligence/{indicator_id}/approve
+
+GET /api/intelligence
+
+POST /api/intelligence/share
+
+GET /api/intelligence/received
+
+POST /api/intelligence/match
+
+Blockchain:
+
+POST /api/blockchain/register
+
+POST /api/blockchain/verify
+
+GET /api/blockchain/records
+
+GET /api/blockchain/records/{record_id}
+
+Audit:
+
+GET /api/audit
+
+Use Pydantic schemas, validation, consistent error responses and appropriate HTTP status codes.
+
+Generate OpenAPI documentation through FastAPI.
+
+14. DEMONSTRATION DATA
+Create a reproducible synthetic banking environment for three banks.
+
+Each bank should have its own dataset and security activity.
+
+Generate:
+
+Normal transactions.
+
+Suspicious transactions.
+
+Normal login activity.
+
+Suspicious login activity.
+
+Network/API activity.
+
+Phishing indicators.
+
+Security events.
+
+Create controlled attack scenarios for demonstrations.
+
+Example scenario:
+
+Bank A:
+
+Phishing URL detected.
+
+Suspicious login detected.
+
+Unusual transaction detected.
+
+Correlation engine groups the events.
+
+Investigation report is generated.
+
+Approved threat indicator is shared.
+
+Bank B:
+
+Receives the indicator.
+
+Matches the indicator against its own simulated events.
+
+Generates a local alert.
+
+Bank C:
+
+Receives the same intelligence.
+
+Finds no matching local activity.
+
+The demonstration should make it clear that the banks retain separate raw datasets.
+
+Provide a seed script that generates the same reproducible demonstration data each time.
+
+Clearly label synthetic data as simulated.
+
+15. SECURITY REQUIREMENTS
+Implement:
+
+Password hashing.
+
+JWT authentication.
+
+Role-based access control.
+
+Bank-level tenant isolation.
+
+Input validation.
+
+File upload validation.
+
+File size limits.
+
+Safe file storage.
+
+Environment-variable-based secrets.
+
+API error handling.
+
+Audit logging.
+
+Smart contract access controls.
+
+Never commit API keys, private keys or passwords.
+
+Never use real customer banking information.
+
+Never expose private wallet keys in frontend code.
+
+Use local development wallets for the prototype.
+
+16. DEVELOPMENT STRATEGY
+Do not attempt to generate the entire application in one unverified step.
+
+Develop in milestones.
+
+Milestone 1:
+
+Repository setup.
+
+Frontend setup.
+
+Backend setup.
+
+PostgreSQL setup.
+
+Docker Compose.
+
+Authentication.
+
+Three simulated banks.
+
+Milestone 2:
+
+Synthetic banking data.
+
+Security event model.
+
+Dashboard.
+
+Bank-level access controls.
+
+Milestone 3:
+
+Phishing detection model.
+
+Model training scripts.
+
+Inference API.
+
+Model evaluation.
+
+Milestone 4:
+
+Transaction anomaly detection.
+
+Network/API anomaly detection.
+
+Unified event storage.
+
+Milestone 5:
+
+Threat correlation engine.
+
+Incident generation.
+
+Incident timeline.
+
+Correlation explanations.
+
+Milestone 6:
+
+SHAP explanations.
+
+RAG knowledge base.
+
+GenAI investigation assistant.
+
+Investigation report generation.
+
+Milestone 7:
+
+Solidity smart contract.
+
+Foundry tests.
+
+Anvil deployment.
+
+Evidence hashing.
+
+Blockchain verification.
+
+Milestone 8:
+
+STIX-compatible intelligence records.
+
+Approval workflow.
+
+Cross-bank intelligence sharing.
+
+Local indicator matching.
+
+Milestone 9:
+
+Full frontend integration.
+
+Dashboard refinement.
+
+End-to-end testing.
+
+Milestone 10:
+
+Evaluation.
+
+Performance measurement.
+
+Documentation.
+
+Demonstration scenarios.
+
+After each milestone:
+
+Run the application.
+
+Execute relevant tests.
+
+Fix errors.
+
+Update documentation.
+
+Confirm that existing features still work.
+
+Do not mark a feature complete unless it has been implemented and tested.
+
+17. PROJECT STRUCTURE
+Use a clean monorepo structure similar to:
+
+cybershield-x/
+|
+|-- frontend/
+|   |-- src/
+|       |-- components/
+|       |-- pages/
+|       |-- layouts/
+|       |-- services/
+|       |-- hooks/
+|       |-- context/
+|       |-- types/
+|       |-- utils/
+|
+|-- backend/
+|   |-- app/
+|       |-- api/
+|       |-- core/
+|       |-- models/
+|       |-- schemas/
+|       |-- services/
+|       |-- ml/
+|       |-- correlation/
+|       |-- rag/
+|       |-- blockchain/
+|       |-- intelligence/
+|       |-- database/
+|       |-- utils/
+|   |-- tests/
+|
+|-- blockchain/
+|   |-- src/
+|   |-- test/
+|   |-- script/
+|
+|-- datasets/
+|   |-- raw/
+|   |-- processed/
+|   |-- synthetic/
+|
+|-- models/
+|
+|-- knowledge_base/
+|
+|-- storage/
+|
+|-- docs/
+|
+|-- docker-compose.yml
+|-- .env.example
+|-- README.md
+
+Modify the structure if a better modular design is justified, but maintain clear separation between frontend, backend, AI, blockchain and datasets.
+
+Do not commit large datasets or generated model binaries unnecessarily.
+
+18. REQUIRED DOCUMENTATION
+Maintain the following documentation throughout development:
+
+README.md
+
+SYSTEM_ARCHITECTURE.md
+
+DATABASE_SCHEMA.md
+
+API_DOCUMENTATION.md
+
+AI_MODEL_DOCUMENTATION.md
+
+BLOCKCHAIN_DESIGN.md
+
+INTELLIGENCE_SHARING.md
+
+SETUP_GUIDE.md
+
+TESTING_GUIDE.md
+
+RESEARCH_EVALUATION.md
+
+The README must include:
+
+Project description.
+
+Problem statement.
+
+Main features.
+
+Architecture overview.
+
+Technology stack.
+
+Installation instructions.
+
+Environment configuration.
+
+Running instructions.
+
+Demo accounts.
+
+Demo scenarios.
+
+Limitations.
+
+19. IMPORTANT IMPLEMENTATION RULES
+Build a working application, not just static UI screens.
+
+Every major dashboard metric must be connected to backend data.
+
+Use real trained models when datasets are available.
+
+Clearly identify synthetic/demo data.
+
+Keep each bank's private information isolated.
+
+Use blockchain for evidence integrity and provenance, not AI detection.
+
+Never store confidential banking data on-chain.
+
+Do not fabricate ML metrics or research results.
+
+Do not use an LLM to invent threat evidence.
+
+Make the application runnable locally.
+
+Use clean, modular, maintainable code.
+
+Add meaningful tests.
+
+Do not introduce unnecessary technologies.
+
+Prioritise working end-to-end features over decorative complexity.
+
+Keep federated learning, zero-knowledge proofs and production-grade consortium networking as future extensions.
+
+20. FIRST TASK FOR ANTIGRAVITY
+Before implementing all features:
+
+Analyse this complete specification.
+
+Create a technical implementation plan.
+
+Identify dependencies and architectural decisions.
+
+Create the initial monorepo structure.
+
+Set up React, FastAPI and PostgreSQL.
+
+Configure Docker Compose.
+
+Implement the initial database schema.
+
+Implement authentication and three simulated bank tenants.
+
+Create a professional dashboard connected to backend APIs.
+
+Generate synthetic seed data for the three banks.
+
+Once this foundation is working, proceed to the AI detection modules.
+
+Do not attempt to implement all modules simultaneously.
+
+At the end of every milestone, provide:
+
+What was implemented.
+
+Files created or modified.
+
+How to run it.
+
+Tests executed.
+
+Known issues.
+
+What remains to be implemented.
+
+The ultimate objective is a fully functional, integrated academic cybersecurity platform with demonstrable AI detection, cross-layer incident correlation, GenAI investigation, collaborative intelligence sharing and blockchain-based evidence verification.
+
+PART 9 — How I recommend you start with Antigravity
+Don't paste the specification and immediately ask it to generate the entire project. That can result in a large amount of incomplete code, disconnected modules and a dashboard that only looks functional.
+
+Use this sequence instead.
+
+Step 1: Create the project
+Create a new workspace called:
+
+CyberShield-X
+
+Give Antigravity the complete master specification above.
+
+Step 2: Ask it to plan first
+Before writing code, give it this instruction:
+
+Read the complete CyberShield X project specification.
+
+Before writing any code, analyse the requirements and create a detailed implementation plan.
+
+I want you to:
+
+Break the project into development milestones.
+
+Identify the complete application architecture.
+
+Finalise the frontend, backend, database and blockchain integration approach.
+
+Identify dependencies and potential technical challenges.
+
+Design the initial database schema.
+
+Define the API structure.
+
+Identify which modules depend on other modules.
+
+Propose an implementation order that allows us to test each component independently.
+
+Do not start implementing the entire project yet.
+
+First, present the architecture and development plan. Wait for my approval before proceeding.
+
+Step 3: Build the foundation
+After reviewing its plan, ask it to implement:
+
+React frontend.
+FastAPI backend.
+PostgreSQL.
+Docker Compose.
+Authentication.
+Three simulated banks.
+Initial dashboard.
+Synthetic banking data.
+Get these working before introducing complex AI features.
+
+Step 4: Build AI first
+Implement the three ML detection models individually, evaluate them, and connect their predictions to the backend.
+
+Then develop the correlation engine.
+
+Step 5: Add GenAI and blockchain
+Once incident creation works:
+
+Add RAG and investigation reports.
+Add Solidity contracts.
+Add blockchain verification.
+Add intelligence-sharing workflows.
+This order avoids building the blockchain layer around an incident system that doesn't yet work.
+
+PART 10 — What the completed project should look like
+At the end, we should be able to demonstrate the following complete workflow.
+
+Stage	What happens	Technology
+1	Three banks operate independently	React, FastAPI, PostgreSQL
+2	Suspicious activities are detected	ML, XGBoost, Scikit-learn
+3	Related events are connected	Threat correlation engine
+4	Incident is investigated	RAG, LLM, SHAP
+5	Investigation report is generated	GenAI
+6	Evidence hash is registered	Solidity, Anvil
+7	Threat intelligence is approved and shared	STIX-compatible API
+8	Other banks validate and match indicators	Blockchain + AI
+9	Analysts monitor everything	React dashboard
+The five things that should impress during your final demonstration
+AI detection: Demonstrate phishing, suspicious transactions and abnormal network activity being detected.
+
+Intelligent correlation: Show how multiple seemingly independent events become one potential security incident.
+
+GenAI investigation: Ask the AI assistant to explain the incident and generate an evidence-grounded report.
+
+Collaborative intelligence: Show Bank A sharing an approved indicator and Bank B detecting the same indicator in its own simulated environment.
+
+Blockchain verification: Modify an investigation report and demonstrate that its hash no longer matches the blockchain record.
+
+If these five demonstrations work reliably, you will have a strong, coherent major project.
+
+My final recommendation
+Keep three priorities in mind throughout development:
+
+Priority	Focus
+1	AI detection and cross-layer threat correlation
+2	GenAI investigation and collaborative intelligence
+3	Blockchain evidence integrity
+The project should not become a blockchain application with a few AI features attached. CyberShield X is fundamentally an AI-powered cybersecurity platform. Blockchain strengthens the trust and verification layer.
+
+Also, don't add every possible advanced technology just to make the project sound impressive. A properly trained and evaluated ML model, a working correlation engine, a grounded RAG assistant and a verifiable blockchain workflow will be far more valuable than ten partially implemented technologies.
+
+Our immediate milestone is simple: get three simulated banks running, with separate data, authentication and a functioning security dashboard. Everything else will build on that foundation.
+
