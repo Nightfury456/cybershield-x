@@ -415,6 +415,28 @@ export interface MatchResultItem {
   epistemic_note: string;
 }
 
+export interface SystemStatusResponse {
+  app_name: string;
+  environment: string;
+  database_engine: string;
+  llm_provider: string;
+  llm_configured: boolean;
+  blockchain: BlockchainNetworkStatus;
+  knowledge_base: KnowledgeBaseSummary;
+  models: {
+    phishing: string;
+    transaction: string;
+    network: string;
+  };
+}
+
+export interface ResearchEvaluationResponse {
+  generated_at: string;
+  environment_note: string;
+  experiments: Record<string, unknown>[];
+}
+
+
 
 
 

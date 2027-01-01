@@ -5,6 +5,7 @@ import {
   Bot,
   Building2,
   ClipboardList,
+  FlaskConical,
   GlobeLock,
   LayoutDashboard,
   Link2,
@@ -38,7 +39,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/intelligence", label: "Threat Intel Sharing", icon: GlobeLock },
   { to: "/blockchain", label: "Blockchain Verification", icon: Link2 },
   { to: "/audit", label: "Audit Trail", icon: ClipboardList },
-  { to: "/settings", label: "System Settings", icon: Settings, milestoneTag: "M9" },
+  { to: "/evaluation", label: "Research Evaluation", icon: FlaskConical },
+  { to: "/settings", label: "System Settings", icon: Settings },
 ];
 
 export const SocLayout: React.FC = () => {

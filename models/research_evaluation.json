@@ -1,0 +1,112 @@
+{
+  "generated_at": "2027-01-01T14:30:44.771629+00:00",
+  "environment_note": "Benchmarks combine trained synthetic ML splits with live backend correlation, FAISS, STIX, and EVM execution timings.",
+  "experiments": [
+    {
+      "name": "Experiment 1: Individual Models vs. Multi-Layer Detection",
+      "is_synthetic_benchmark": true,
+      "individual_models": {
+        "phishing": {
+          "selected": "logistic_regression",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "confusion_matrix": [
+            [
+              120,
+              0
+            ],
+            [
+              0,
+              120
+            ]
+          ]
+        },
+        "transaction": {
+          "selected": "xgboost",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "confusion_matrix": [
+            [
+              225,
+              0
+            ],
+            [
+              0,
+              75
+            ]
+          ]
+        },
+        "network": {
+          "selected": "random_forest",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "confusion_matrix": [
+            [
+              204,
+              0
+            ],
+            [
+              0,
+              96
+            ]
+          ]
+        }
+      },
+      "multi_layer_stage_scores": {
+        "phishing_risk": 98.57,
+        "transaction_risk": 88.3,
+        "network_risk": 89.91
+      },
+      "multi_layer_inference_latency_ms": 258.14,
+      "finding": "Single-layer detectors only flag 1 of 3 attack stages; multi-layer scoring captures phishing, API abuse, and transaction anomalies together."
+    },
+    {
+      "name": "Experiment 2: Isolated Alerts vs. Cross-Layer Correlated Incidents",
+      "isolated_suspicious_alerts_bank_a": 16,
+      "correlated_incidents_bank_a": 4,
+      "alert_consolidation_reduction_pct": 75.0,
+      "correlation_latency_ms": 8.88,
+      "finding": "Cross-layer correlation consolidates fragmented alerts sharing account/IP/time-window into structured multi-stage incident timelines."
+    },
+    {
+      "name": "Experiment 3: Standalone Baseline vs. FAISS RAG Grounded Investigation",
+      "ungrounded_citations_count": 0,
+      "rag_retrieved_chunks": 4,
+      "rag_avg_cosine_similarity": 0.1074,
+      "rag_sources_cited": [
+        "cert_in_banking_advisories.md",
+        "mitre_attack_banking.md",
+        "nist_incident_response.md",
+        "owasp_api_security.md"
+      ],
+      "rag_retrieval_latency_ms": 1.41,
+      "finding": "FAISS retrieval grounds investigation summaries with verifiable MITRE ATT&CK, OWASP, NIST, and CERT-In sections."
+    },
+    {
+      "name": "Experiment 4: Isolated Banks vs. Collaborative STIX 2.1 Intelligence Sharing",
+      "shared_indicator_sample": "203.0.113.45",
+      "canonical_stix_sha256": "c101b6f4eb7408281c630ea667eadf65eef3d62f0ee849f4abe5c3b4105b0608",
+      "without_sharing_cross_bank_visibility": 0,
+      "bank_b_local_matches_after_sharing": 9,
+      "bank_c_local_matches_after_sharing": 0,
+      "stix_build_and_match_latency_ms": 5.2,
+      "finding": "Sharing sanitized STIX 2.1 indicators allows Bank B to detect previously observed attacker infrastructure locally while keeping Bank A customer data isolated."
+    },
+    {
+      "name": "Experiment 5: Database-Only vs. Blockchain-Anchored Evidence Integrity",
+      "evm_mode": "local_evm_fallback (Anvil/Sepolia ready via BLOCKCHAIN_RPC_URL)",
+      "anchor_latency_ms": 0.11,
+      "verify_latency_ms": 0.01,
+      "intact_verification_passed": true,
+      "tamper_detected_on_1_edit": true,
+      "db_only_independent_tamper_proof": false,
+      "finding": "On-chain SHA-256 anchoring detects 1-character off-chain modifications immediately while keeping sensitive content off-chain."
+    }
+  ]
+}

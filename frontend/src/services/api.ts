@@ -21,8 +21,10 @@ import type {
   PhishingMetricsResponse,
   PhishingPredictResponse,
   ReceivedIntelligenceItem,
+  ResearchEvaluationResponse,
   SecurityEventDetail,
   SecurityEventSummary,
+  SystemStatusResponse,
   ThreatIndicatorItem,
   TokenResponse,
   TransactionItem,
@@ -341,6 +343,21 @@ export const intelligenceApi = {
       checked_count: number;
       results: MatchResultItem[];
     }>("/api/intelligence/match", { shared_id });
+    return data;
+  },
+};
+
+export const systemApi = {
+  status: async () => {
+    const { data } = await apiClient.get<SystemStatusResponse>("/api/system/status");
+    return data;
+  },
+  evaluation: async () => {
+    const { data } = await apiClient.get<ResearchEvaluationResponse>("/api/system/evaluation");
+    return data;
+  },
+  runEvaluation: async () => {
+    const { data } = await apiClient.post<ResearchEvaluationResponse>("/api/system/evaluation/run");
     return data;
   },
 };

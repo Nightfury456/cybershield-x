@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import ai, audit, auth, banks, blockchain, detection, events, incidents, intelligence, transactions
+from app.api import ai, audit, auth, banks, blockchain, detection, events, incidents, intelligence, system, transactions
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -33,6 +33,7 @@ app.include_router(incidents.correlation_router)
 app.include_router(ai.router)
 app.include_router(blockchain.router)
 app.include_router(intelligence.router)
+app.include_router(system.router)
 app.include_router(audit.router)
 
 
@@ -42,5 +43,5 @@ def health_check():
         "status": "ok",
         "app": settings.APP_NAME,
         "environment": settings.APP_ENV,
-        "milestone": 8,
+        "milestone": 10,
     }

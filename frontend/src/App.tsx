@@ -11,9 +11,10 @@ import { LoginPage } from "./pages/LoginPage";
 import { NetworkMonitoringPage } from "./pages/NetworkMonitoringPage";
 import { OverviewDashboard } from "./pages/OverviewDashboard";
 import { PhishingAnalysisPage } from "./pages/PhishingAnalysisPage";
-import { PlaceholderModulePage } from "./pages/PlaceholderModulePage";
+import { ResearchEvaluationPage } from "./pages/ResearchEvaluationPage";
 import { SecurityEventsPage } from "./pages/SecurityEventsPage";
 import { SecurityIncidentsPage } from "./pages/SecurityIncidentsPage";
+import { SystemSettingsPage } from "./pages/SystemSettingsPage";
 import { ThreatDetectionPage } from "./pages/ThreatDetectionPage";
 import { ThreatIntelligencePage } from "./pages/ThreatIntelligencePage";
 import { TransactionsPage } from "./pages/TransactionsPage";
@@ -60,16 +61,8 @@ export const App: React.FC = () => {
             <Route path="intelligence" element={<ThreatIntelligencePage />} />
             <Route path="blockchain" element={<BlockchainVerificationPage />} />
             <Route path="audit" element={<AuditTrailPage />} />
-            <Route
-              path="settings"
-              element={
-                <PlaceholderModulePage
-                  title="System Settings & Simulator"
-                  milestone="Milestone 9"
-                  description="Correlation window tuning, LLM mode selection, and live attack scenario controls."
-                />
-              }
-            />
+            <Route path="evaluation" element={<ResearchEvaluationPage />} />
+            <Route path="settings" element={<SystemSettingsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

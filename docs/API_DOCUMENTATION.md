@@ -55,5 +55,10 @@ Interactive OpenAPI/Swagger docs are served at `/docs` when running the FastAPI 
 - `GET /api/intelligence` & `GET /api/intelligence/received` — View local outbound indicators and verified incoming peer intelligence.
 - `POST /api/intelligence/match` — Match verified, non-expired shared indicators against the caller bank's isolated telemetry.
 
+## System & Research Evaluation (Milestones 9 & 10)
+- `GET /api/system/status` — Safe runtime inspection (database engine, LLM mode, EVM status, ML models, FAISS counts).
+- `GET /api/system/evaluation` — Retrieve recorded results for the 5 comparative experiments.
+- `POST /api/system/evaluation/run` — Execute all 5 comparative experiments live and return updated metrics and latencies.
+
 ## Audit Trail
 - `GET /api/audit` — Retrieve bank-scoped audit logs (`bank_admin`, `auditor`, `platform_admin`).
