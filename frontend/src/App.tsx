@@ -5,6 +5,7 @@ import { SocLayout } from "./layouts/SocLayout";
 import { AiAssistantPage } from "./pages/AiAssistantPage";
 import { AuditTrailPage } from "./pages/AuditTrailPage";
 import { BankManagementPage } from "./pages/BankManagementPage";
+import { BlockchainVerificationPage } from "./pages/BlockchainVerificationPage";
 import { IncidentInvestigationPage } from "./pages/IncidentInvestigationPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NetworkMonitoringPage } from "./pages/NetworkMonitoringPage";
@@ -65,16 +66,7 @@ export const App: React.FC = () => {
                 />
               }
             />
-            <Route
-              path="blockchain"
-              element={
-                <PlaceholderModulePage
-                  title="Blockchain Evidence Verification"
-                  milestone="Milestone 7"
-                  description="SHA-256 report & indicator anchoring and tamper verification against the EVM smart contract."
-                />
-              }
-            />
+            <Route path="blockchain" element={<BlockchainVerificationPage />} />
             <Route path="audit" element={<AuditTrailPage />} />
             <Route
               path="settings"

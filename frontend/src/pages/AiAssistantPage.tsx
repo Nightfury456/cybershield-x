@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { BookOpen, Bot, Download, FileCheck2, Send, Sparkles } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { BookOpen, Bot, Download, FileCheck2, Link2, Send, Sparkles } from "lucide-react";
 import { StatusBadge } from "../components/StatusBadge";
 import { aiApi, incidentsApi } from "../services/api";
 import type {
@@ -224,6 +224,13 @@ export const AiAssistantPage: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <StatusBadge value={report.generation_mode} />
+                  <Link
+                    to="/blockchain"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs text-emerald-300 font-medium"
+                  >
+                    <Link2 className="w-3.5 h-3.5" />
+                    Anchor on Blockchain
+                  </Link>
                   <button
                     type="button"
                     onClick={handleDownloadMarkdown}

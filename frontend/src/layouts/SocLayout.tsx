@@ -36,7 +36,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/incidents", label: "Security Incidents", icon: Activity },
   { to: "/assistant", label: "AI Assistant (RAG)", icon: Bot },
   { to: "/intelligence", label: "Threat Intel Sharing", icon: GlobeLock, milestoneTag: "M8" },
-  { to: "/blockchain", label: "Blockchain Verification", icon: Link2, milestoneTag: "M7" },
+  { to: "/blockchain", label: "Blockchain Verification", icon: Link2 },
   { to: "/audit", label: "Audit Trail", icon: ClipboardList },
   { to: "/settings", label: "System Settings", icon: Settings, milestoneTag: "M9" },
 ];

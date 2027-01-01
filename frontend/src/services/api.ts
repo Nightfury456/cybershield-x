@@ -3,6 +3,9 @@ import type {
   AiChatResponse,
   AuditLogItem,
   BankSummary,
+  BlockchainNetworkStatus,
+  BlockchainRecordItem,
+  BlockchainVerificationResult,
   CorrelationRulesResponse,
   DashboardFilters,
   DashboardMetrics,
@@ -252,6 +255,40 @@ export const aiApi = {
   },
   getReport: async (reportId: string) => {
     const { data } = await apiClient.get<InvestigationReportDetail>(`/api/ai/reports/${reportId}`);
+    return data;
+  },
+};
+
+export const blockchainApi = {
+  status: async () => {
+    const { data } = await apiClient.get<BlockchainNetworkStatus>("/api/blockchain/status");
+    return data;
+  },
+  records: async () => {
+    const { data } = await apiClient.get<BlockchainRecordItem[]>("/api/blockchain/records");
+    return data;
+  },
+  register: async (record_type: "evidence_report" | "threat_intelligence", reference_id: string) => {
+    const { data } = await apiClient.post<{
+      record: BlockchainRecordItem;
+      chain: Record<string, unknown>;
+    }>("/api/blockchain/register", { record_type, reference_id });
+    return data;
+  },
+  verify: async (record_id: string, override_content?: string) => {
+    const { data } = await apiClient.post<BlockchainVerificationResult>("/api/blockchain/verify", {
+      record_id,
+      override_content,
+    });
+    return data;
+  },
+  verifyFile: async (record_id: string, file: File) => {
+    const formData = new FormData();
+    formData.append("record_id", record_id);
+    formData.append("file", file);
+    const { data } = await apiClient.post<BlockchainVerificationResult>("/api/blockchain/verify-file", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
     return data;
   },
 };

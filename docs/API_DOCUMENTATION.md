@@ -42,5 +42,11 @@ Interactive OpenAPI/Swagger docs are served at `/docs` when running the FastAPI 
 - `POST /api/ai/chat` — Ask incident-scoped questions grounded in observed database events and FAISS retrieval.
 - `GET /api/ai/reports` & `GET /api/ai/reports/{report_id}` — List and retrieve bank-isolated investigation reports.
 
+## Blockchain Evidence Integrity (Milestone 7)
+- `GET /api/blockchain/status` — Return active EVM network mode, contract address, block height, and registered bank wallets.
+- `POST /api/blockchain/register` — Calculate SHA-256 of an evidence report or indicator and anchor on `CyberShieldRegistry`.
+- `POST /api/blockchain/verify` & `POST /api/blockchain/verify-file` — Verify stored content, edited text, or uploaded files (`VERIFIED` vs `INTEGRITY MISMATCH`).
+- `GET /api/blockchain/records` & `GET /api/blockchain/records/{record_id}` — List and inspect bank-scoped blockchain anchor records.
+
 ## Audit Trail
 - `GET /api/audit` — Retrieve bank-scoped audit logs (`bank_admin`, `auditor`, `platform_admin`).

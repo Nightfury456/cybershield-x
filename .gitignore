@@ -23,6 +23,7 @@ frontend/.vite/
 *.db
 *.sqlite
 *.sqlite3
+backend/storage/
 storage/reports/*
 storage/evidence/*
 !storage/.gitkeep

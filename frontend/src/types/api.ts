@@ -321,6 +321,46 @@ export interface AiChatResponse {
   timestamp: string;
 }
 
+export interface BlockchainNetworkStatus {
+  evm_mode: string;
+  connected: boolean;
+  chain_id: number;
+  latest_block: number;
+  contract_address: string;
+  owner_wallet: string;
+  registered_bank_wallets: Record<string, string>;
+}
+
+export interface BlockchainRecordItem {
+  id: string;
+  bank_id: string;
+  record_type: string;
+  reference_id: string;
+  record_hash: string;
+  transaction_hash: string;
+  block_number: number | null;
+  status: string;
+  anchored_at: string;
+}
+
+export interface BlockchainVerificationResult {
+  record_id: string;
+  reference_id: string;
+  record_type: string;
+  verdict: "VERIFIED" | "INTEGRITY MISMATCH";
+  matches: boolean;
+  verification_source: string;
+  onchain_hash: string;
+  candidate_hash: string;
+  transaction_hash: string;
+  block_number: number | null;
+  version: number;
+  contract_address: string;
+  evm_mode: string;
+  epistemic_note: string;
+}
+
+
 
 
 

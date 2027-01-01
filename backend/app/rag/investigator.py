@@ -323,7 +323,7 @@ def generate_investigation_report(
     db.flush()
 
     file_path = reports_dir / f"report_{report.id}.md"
-    file_path.write_text(markdown_content, encoding="utf-8")
+    file_path.write_bytes(markdown_content.encode("utf-8"))
     report.storage_path = str(file_path)
     db.commit()
     db.refresh(report)
