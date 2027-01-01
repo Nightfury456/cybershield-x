@@ -126,3 +126,53 @@ export interface DashboardFilters {
   incident_status?: string;
 }
 
+export interface PhishingPredictResponse {
+  event_id: string | null;
+  detection_id: string | null;
+  url: string;
+  prediction: string;
+  classification_label: string;
+  confidence: number;
+  risk_score: number;
+  risk_level: string;
+  model_name: string;
+  is_synthetic_model: boolean;
+  extracted_features: Record<string, number>;
+  top_contributions: Record<string, number>;
+}
+
+export interface DetectionResultItem {
+  id: string;
+  bank_id: string;
+  event_id: string;
+  event_type: string | null;
+  model_name: string;
+  prediction: string;
+  confidence: number;
+  risk_score: number;
+  risk_level: string;
+  feature_attributions: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface ModelMetricEntry {
+  accuracy: number;
+  precision: number;
+  recall: number;
+  f1_score: number;
+  confusion_matrix: number[][];
+}
+
+export interface PhishingMetricsResponse {
+  task: string;
+  dataset_source: string;
+  is_synthetic_dataset: boolean;
+  total_samples: number;
+  train_samples: number;
+  test_samples: number;
+  selected_model: string;
+  models: Record<string, ModelMetricEntry>;
+  trained_at: string;
+}
+
+

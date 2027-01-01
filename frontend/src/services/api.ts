@@ -4,6 +4,9 @@ import type {
   BankSummary,
   DashboardFilters,
   DashboardMetrics,
+  DetectionResultItem,
+  PhishingMetricsResponse,
+  PhishingPredictResponse,
   SecurityEventDetail,
   SecurityEventSummary,
   TokenResponse,
@@ -131,6 +134,31 @@ export const transactionsApi = {
     limit?: number;
   }) => {
     const { data } = await apiClient.get<TransactionItem[]>("/api/transactions", { params });
+    return data;
+  },
+};
+
+export const detectionApi = {
+  analyzePhishing: async (payload: {
+    url: string;
+    account_id?: string;
+    ip_address?: string;
+    persist?: boolean;
+  }) => {
+    const { data } = await apiClient.post<PhishingPredictResponse>("/api/detection/phishing", payload);
+    return data;
+  },
+  listResults: async (params?: {
+    prediction?: string;
+    risk_level?: string;
+    model_name?: string;
+    limit?: number;
+  }) => {
+    const { data } = await apiClient.get<DetectionResultItem[]>("/api/detection/results", { params });
+    return data;
+  },
+  phishingMetrics: async () => {
+    const { data } = await apiClient.get<PhishingMetricsResponse>("/api/detection/models/phishing/metrics");
     return data;
   },
 };

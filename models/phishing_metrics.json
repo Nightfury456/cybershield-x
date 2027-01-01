@@ -1,0 +1,60 @@
+{
+  "task": "phishing_url_detection",
+  "dataset_source": "synthetic_demo_url_corpus",
+  "is_synthetic_dataset": true,
+  "total_samples": 1200,
+  "train_samples": 960,
+  "test_samples": 240,
+  "selected_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          120,
+          0
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          120,
+          0
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    "xgboost": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          120,
+          0
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    }
+  },
+  "trained_at": "2027-01-01T11:54:29.931884+00:00"
+}

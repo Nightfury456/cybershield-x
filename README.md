@@ -7,6 +7,7 @@
 ## Project Status
 - **Milestone 1 (Complete):** Monorepo setup, PostgreSQL/SQLAlchemy 12-table schema + Alembic migrations, JWT authentication + RBAC, 3 simulated bank tenants, React dark SOC dashboard foundation, and Docker/cloud deployment configuration.
 - **Milestone 2 (Complete):** Deterministic 3-bank synthetic data generator (`datasets/synthetic/`), `/api/events`, `/api/transactions`, `/api/events/simulate`, dashboard query filters, Security Events Explorer, and cross-bank isolation tests.
+- **Milestone 3 (Complete):** Phishing URL feature extractor, Logistic Regression / Random Forest / XGBoost training & evaluation pipeline (`models/phishing_metrics.json`), `POST /api/detection/phishing`, `GET /api/detection/results`, and interactive Phishing Analysis & Threat Detection UI.
 
 ## Architecture Overview
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS + Recharts + Lucide Icons (`frontend/`)

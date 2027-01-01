@@ -6,8 +6,10 @@ import { AuditTrailPage } from "./pages/AuditTrailPage";
 import { BankManagementPage } from "./pages/BankManagementPage";
 import { LoginPage } from "./pages/LoginPage";
 import { OverviewDashboard } from "./pages/OverviewDashboard";
+import { PhishingAnalysisPage } from "./pages/PhishingAnalysisPage";
 import { PlaceholderModulePage } from "./pages/PlaceholderModulePage";
 import { SecurityEventsPage } from "./pages/SecurityEventsPage";
+import { ThreatDetectionPage } from "./pages/ThreatDetectionPage";
 import { TransactionsPage } from "./pages/TransactionsPage";
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -42,26 +44,8 @@ export const App: React.FC = () => {
             <Route index element={<OverviewDashboard />} />
             <Route path="banks" element={<BankManagementPage />} />
             <Route path="events" element={<SecurityEventsPage />} />
-            <Route
-              path="detection"
-              element={
-                <PlaceholderModulePage
-                  title="Threat Detection Console"
-                  milestone="Milestones 3 & 4"
-                  description="Unified ML detection workspace combining phishing, transaction, and network/API anomaly pipelines."
-                />
-              }
-            />
-            <Route
-              path="phishing"
-              element={
-                <PlaceholderModulePage
-                  title="Phishing & URL Analysis"
-                  milestone="Milestone 3"
-                  description="Live URL feature extraction, XGBoost/Random Forest phishing scoring, and SHAP explanations."
-                />
-              }
-            />
+            <Route path="detection" element={<ThreatDetectionPage />} />
+            <Route path="phishing" element={<PhishingAnalysisPage />} />
             <Route path="transactions" element={<TransactionsPage />} />
             <Route
               path="network"
