@@ -175,4 +175,38 @@ export interface PhishingMetricsResponse {
   trained_at: string;
 }
 
+export type ModelMetricsResponse = PhishingMetricsResponse;
+
+export interface TransactionPredictResponse {
+  event_id: string | null;
+  detection_id: string | null;
+  transaction_id: string | null;
+  prediction: string;
+  anomaly_score: number;
+  confidence: number;
+  risk_score: number;
+  risk_level: string;
+  model_name: string;
+  is_synthetic_model: boolean;
+  note: string;
+  extracted_features: Record<string, number>;
+  top_contributions: Record<string, number>;
+}
+
+export interface NetworkPredictResponse {
+  event_id: string | null;
+  detection_id: string | null;
+  prediction: string;
+  attack_category: string;
+  anomaly_score: number;
+  confidence: number;
+  risk_score: number;
+  risk_level: string;
+  model_name: string;
+  is_synthetic_model: boolean;
+  extracted_features: Record<string, number>;
+  top_contributions: Record<string, number>;
+}
+
+
 

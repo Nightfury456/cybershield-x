@@ -37,5 +37,5 @@ def health_check():
         "status": "ok",
         "app": settings.APP_NAME,
         "environment": settings.APP_ENV,
-        "milestone": 3,
+        "milestone": 4,
     }

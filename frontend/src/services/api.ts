@@ -5,12 +5,15 @@ import type {
   DashboardFilters,
   DashboardMetrics,
   DetectionResultItem,
+  ModelMetricsResponse,
+  NetworkPredictResponse,
   PhishingMetricsResponse,
   PhishingPredictResponse,
   SecurityEventDetail,
   SecurityEventSummary,
   TokenResponse,
   TransactionItem,
+  TransactionPredictResponse,
   UserProfile,
 } from "../types/api";
 
@@ -159,6 +162,22 @@ export const detectionApi = {
   },
   phishingMetrics: async () => {
     const { data } = await apiClient.get<PhishingMetricsResponse>("/api/detection/models/phishing/metrics");
+    return data;
+  },
+  analyzeTransaction: async (payload: Record<string, unknown>) => {
+    const { data } = await apiClient.post<TransactionPredictResponse>("/api/detection/transaction", payload);
+    return data;
+  },
+  transactionMetrics: async () => {
+    const { data } = await apiClient.get<ModelMetricsResponse>("/api/detection/models/transaction/metrics");
+    return data;
+  },
+  analyzeNetwork: async (payload: Record<string, unknown>) => {
+    const { data } = await apiClient.post<NetworkPredictResponse>("/api/detection/network", payload);
+    return data;
+  },
+  networkMetrics: async () => {
+    const { data } = await apiClient.get<ModelMetricsResponse>("/api/detection/models/network/metrics");
     return data;
   },
 };

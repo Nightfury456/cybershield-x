@@ -1,0 +1,60 @@
+{
+  "task": "network_api_anomaly_detection",
+  "dataset_source": "synthetic_cicids_api_demo_corpus",
+  "is_synthetic_dataset": true,
+  "total_samples": 1500,
+  "train_samples": 1200,
+  "test_samples": 300,
+  "selected_model": "random_forest",
+  "models": {
+    "isolation_forest": {
+      "accuracy": 0.9933,
+      "precision": 0.9896,
+      "recall": 0.9896,
+      "f1_score": 0.9896,
+      "confusion_matrix": [
+        [
+          203,
+          1
+        ],
+        [
+          1,
+          95
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          204,
+          0
+        ],
+        [
+          0,
+          96
+        ]
+      ]
+    },
+    "xgboost": {
+      "accuracy": 0.9967,
+      "precision": 1.0,
+      "recall": 0.9896,
+      "f1_score": 0.9948,
+      "confusion_matrix": [
+        [
+          204,
+          0
+        ],
+        [
+          1,
+          95
+        ]
+      ]
+    }
+  },
+  "trained_at": "2027-01-01T11:59:14.083408+00:00"
+}

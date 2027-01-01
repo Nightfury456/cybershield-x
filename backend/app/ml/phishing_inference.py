@@ -10,6 +10,7 @@ from typing import Any
 import joblib
 import numpy as np
 
+from app.ml.common import compute_feature_contributions
 from app.ml.phishing_features import FEATURE_NAMES, extract_url_features, features_to_vector
 from app.ml.train_phishing import DEFAULT_METRICS_PATH, DEFAULT_MODEL_PATH, train_and_evaluate
 from app.services.synthetic_generator import risk_level_from_score
@@ -46,28 +47,13 @@ def predict_phishing_url(url: str, model_path: Path = DEFAULT_MODEL_PATH) -> dic
     risk_score = round(phish_prob * 100.0, 2)
     confidence = round(phish_prob if is_phish else (1.0 - phish_prob), 4)
 
-    # Compute deterministic feature contribution rankings from trained model weights/importances
-    means = np.array(artifact["feature_means"], dtype=np.float32)
-    stds = np.array(artifact["feature_stds"], dtype=np.float32)
-    z_scores = (vec[0] - means) / stds
-
-    if hasattr(model, "feature_importances_"):
-        importances = np.array(model.feature_importances_, dtype=np.float32)
-        raw_contribs = importances * z_scores
-    elif hasattr(model, "named_steps") and hasattr(model.named_steps.get("clf"), "coef_"):
-        coefs = np.array(model.named_steps["clf"].coef_[0], dtype=np.float32)
-        raw_contribs = coefs * z_scores
-    else:
-        raw_contribs = z_scores
-
-    contributions = {
-        name: round(float(val), 4)
-        for name, val in sorted(
-            zip(FEATURE_NAMES, raw_contribs),
-            key=lambda item: abs(item[1]),
-            reverse=True,
-        )[:6]
-    }
+    contributions = compute_feature_contributions(
+        model,
+        FEATURE_NAMES,
+        vec[0],
+        artifact["feature_means"],
+        artifact["feature_stds"],
+    )
 
     return {
         "url": url,

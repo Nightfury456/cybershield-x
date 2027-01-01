@@ -1,0 +1,60 @@
+{
+  "task": "transaction_anomaly_detection",
+  "dataset_source": "synthetic_paysim_demo_corpus",
+  "is_synthetic_dataset": true,
+  "total_samples": 1500,
+  "train_samples": 1200,
+  "test_samples": 300,
+  "selected_model": "xgboost",
+  "models": {
+    "isolation_forest": {
+      "accuracy": 0.93,
+      "precision": 0.8462,
+      "recall": 0.88,
+      "f1_score": 0.8627,
+      "confusion_matrix": [
+        [
+          213,
+          12
+        ],
+        [
+          9,
+          66
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          225,
+          0
+        ],
+        [
+          0,
+          75
+        ]
+      ]
+    },
+    "xgboost": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          225,
+          0
+        ],
+        [
+          0,
+          75
+        ]
+      ]
+    }
+  },
+  "trained_at": "2027-01-01T11:59:01.958149+00:00"
+}

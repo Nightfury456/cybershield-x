@@ -32,7 +32,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/detection", label: "Threat Detection", icon: ShieldAlert },
   { to: "/phishing", label: "Phishing Analysis", icon: MailWarning },
   { to: "/transactions", label: "Transaction Monitoring", icon: WalletCards },
-  { to: "/network", label: "Network Monitoring", icon: Network, milestoneTag: "M4" },
+  { to: "/network", label: "Network Monitoring", icon: Network },
   { to: "/incidents", label: "Security Incidents", icon: Activity, milestoneTag: "M5" },
   { to: "/assistant", label: "AI Assistant (RAG)", icon: Bot, milestoneTag: "M6" },
   { to: "/intelligence", label: "Threat Intel Sharing", icon: GlobeLock, milestoneTag: "M8" },

@@ -5,6 +5,7 @@ import { SocLayout } from "./layouts/SocLayout";
 import { AuditTrailPage } from "./pages/AuditTrailPage";
 import { BankManagementPage } from "./pages/BankManagementPage";
 import { LoginPage } from "./pages/LoginPage";
+import { NetworkMonitoringPage } from "./pages/NetworkMonitoringPage";
 import { OverviewDashboard } from "./pages/OverviewDashboard";
 import { PhishingAnalysisPage } from "./pages/PhishingAnalysisPage";
 import { PlaceholderModulePage } from "./pages/PlaceholderModulePage";
@@ -47,16 +48,7 @@ export const App: React.FC = () => {
             <Route path="detection" element={<ThreatDetectionPage />} />
             <Route path="phishing" element={<PhishingAnalysisPage />} />
             <Route path="transactions" element={<TransactionsPage />} />
-            <Route
-              path="network"
-              element={
-                <PlaceholderModulePage
-                  title="Network & API Threat Monitoring"
-                  milestone="Milestone 4"
-                  description="CIC-IDS2017 & banking API traffic anomaly detection."
-                />
-              }
-            />
+            <Route path="network" element={<NetworkMonitoringPage />} />
             <Route
               path="incidents"
               element={

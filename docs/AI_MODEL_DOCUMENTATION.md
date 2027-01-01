@@ -7,3 +7,12 @@
   - Supports real CSVs (`--csv path/to/phishtank_or_urlhaus.csv`) or falls back to a clearly labelled synthetic demo URL corpus (`datasets/synthetic/phishing_urls_synthetic.csv`).
   - Saves serialized artifact to `models/phishing_model.joblib` and real measured metrics to `models/phishing_metrics.json`.
 - **Inference Service:** `backend/app/ml/phishing_inference.py` loads the saved `.joblib` artifact once and caches it in memory (never retraining on API requests).
+
+## 2. Transaction Anomaly Detection (Milestone 4)
+- **Feature Extractor:** `backend/app/ml/transaction_features.py` (13 PaySim-compatible + behavioural features: `amount`, `log_amount`, `tx_type_code`, `oldbalance_org`, `newbalance_orig`, `balance_drain_ratio`, `oldbalance_dest`, `newbalance_dest`, `dest_balance_delta`, `tx_velocity_1h`, `beneficiary_is_new`, `unusual_hour`, `amount_vs_account_avg`).
+- **Training Pipeline:** `backend/app/ml/train_transaction.py` evaluates **Isolation Forest**, **Random Forest**, and **XGBoost** (`--csv` for PaySim CSV or synthetic fallback `datasets/synthetic/transactions_synthetic.csv`).
+- **Important Note:** Outputs anomaly scores requiring human verification — never auto-labels anomalies as confirmed fraud.
+
+## 3. Network & API Anomaly Detection (Milestone 4)
+- **Feature Extractor:** `backend/app/ml/network_features.py` (11 CIC-IDS2017 & banking API features: `requests_per_min`, `failed_auth_count`, `http_4xx_ratio`, `bytes_per_sec`, `avg_packet_size`, `flow_duration_ms`, `syn_flag_count`, `unique_endpoints_accessed`, `sensitive_endpoint_hit`, `unusual_geo`, `off_hours`).
+- **Training Pipeline:** `backend/app/ml/train_network.py` evaluates **Isolation Forest**, **Random Forest**, and **XGBoost**, plus a category classifier (`normal`, `brute_force`, `api_abuse`, `ddos_burst`, `recon_scan`).
